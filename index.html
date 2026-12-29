@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 98, by Epispace</title>
+<meta name="claude:search" content="Draft home page for an English magazine about AI video for small business owners. A plain white reading site with the latest issue on top and three worries people voice at the meetup, each leading to ebooks, worksheets or doing it together, plus issues and meetup notes. It also has a question of the day, a lounge for one-line posts, a draft sign-in, and credits that open ebooks, all saved on this device only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a plain reading site. White page, black type, one left-aligned column, thin grey rules.
+   No decoration: no drawings, no colour blocks, no display tricks. Everything is a list you can scan.
+   The only tinted area is where visitors write (today's question and the lounge). */
+:root{
+  --paper:#ffffff; --ink:#161616; --dim:#6a6a66; --line:#dcdcd8; --soft:#f4f4f1;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:6px;padding:10px 16px;font-weight:500;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#3a3a3a}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.line:hover{background:var(--soft)}
+.btn[disabled]{background:#fff;color:var(--dim);border-color:var(--line);cursor:not-allowed}
+.msg{font-size:15px;color:var(--dim);min-height:1.3em}
+input[type=text],input[type=email]{background:#fff;border:1px solid #9a9a96;border-radius:6px;padding:10px 12px;font-size:16px;min-width:0}
+.fine{color:var(--dim);font-size:15px;max-width:62ch}
+.linkbtn{background:none;border:0;padding:11px 0;text-decoration:underline;cursor:pointer;font-size:15px;color:var(--dim)}
+
+/* top */
+article.plain h2{font-size:18px;margin:28px 0 8px}
+article.plain ul{padding-left:20px}
+article.plain li{margin:6px 0}
+.busy button,.busy .btn{opacity:.55;pointer-events:none}
+.draft{font-size:13px;color:var(--dim);background:var(--soft);padding:6px 24px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;padding:20px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:15px;margin-left:auto}
+.top .me{font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline}
+.top nav a[aria-current]{font-weight:600}
+.wordmark{font-weight:700;font-size:18px;text-decoration:none}
+.wordmark small{font-weight:400;font-size:13px;color:var(--dim);margin-left:4px;white-space:nowrap}
+
+/* home */
+.intro{padding:44px 0 0;color:var(--dim);max-width:46ch}
+.lead-issue{padding:28px 0 64px}
+.lead-issue .when{font-size:15px;color:var(--dim)}
+.lead-issue h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.025em;line-height:1.08;margin:8px 0 18px;max-width:14em}
+.lead-issue h1 a{text-decoration:none}
+.lead-issue h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.lead-issue p{font-family:var(--serif);font-size:21px;line-height:1.5;max-width:34em;margin-bottom:22px}
+.page{padding-top:48px;padding-bottom:88px;min-height:60vh}
+.pagehead{padding-bottom:22px}
+.pagehead h1{font-size:clamp(28px,4.4vw,38px);letter-spacing:-.02em}
+.pagehead p{color:var(--dim);margin-top:8px;max-width:60ch}
+.page form{display:flex;gap:8px;flex-wrap:wrap;max-width:620px}
+.page form input{flex:1 1 220px}
+.ask h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,40px);letter-spacing:-.01em;max-width:20em}
+.ask form{margin-top:18px}
+.more{margin-top:16px;font-size:15px}
+.rows.last{margin-bottom:0}
+.book{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start}
+.book h2{font-size:24px}
+.book .about{color:var(--dim);font-size:16px;margin:6px 0 20px;max-width:52ch}
+.next{font-family:var(--sans);font-size:17px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:720px}
+.heard{font-size:15px;color:var(--dim);margin:28px 0 0}
+.paths{list-style:none;margin:8px 0 56px;padding:0;border-bottom:1px solid var(--line)}
+.paths li{border-top:1px solid var(--line)}
+.paths a{display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:end;padding:26px 0 28px;text-decoration:none}
+.paths .say{grid-column:1/-1;font-family:var(--serif);font-size:clamp(25px,4.2vw,38px);line-height:1.2;letter-spacing:-.01em;max-width:21em}
+.paths .then{color:var(--dim);font-size:17px;max-width:44ch;padding-top:6px}
+.paths a:hover .say{text-decoration:underline;text-decoration-thickness:1px}
+.hook{font-family:var(--serif);font-size:clamp(20px,3vw,26px);line-height:1.3;color:var(--ink) !important;margin:0 0 22px !important;max-width:26em}
+.subbox{margin:56px 0 88px;max-width:620px}
+article .subbox{margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.subbox h2{font-size:20px}
+.subbox p{color:var(--dim);font-size:16px;margin-top:4px}
+.subbox form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.subbox form input{flex:1 1 220px}
+.sub{font-size:20px;margin:44px 0 12px}
+.notice{background:var(--soft);border-radius:8px;padding:16px 20px;margin-bottom:28px}
+.notice h2{font-size:15px;font-weight:600}
+.notice ul{margin:6px 0 0;padding-left:1.1em;color:#3c3c3a;font-size:16px}
+.board{border:1px solid var(--line);border-radius:8px;padding:24px}
+.strip{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto}
+.strip li{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:999px;padding:10px 0 8px;text-align:center;display:flex;flex-direction:column;gap:2px;min-height:86px}
+.strip span{font-size:12px;color:var(--dim)}
+.strip b{font-size:17px;font-weight:600}
+.strip i{font-style:normal;font-size:11px;color:var(--dim)}
+.strip .now{border-color:var(--ink);border-width:2px}
+.strip .later{opacity:.4}
+.strip .got{background:var(--ink);border-color:var(--ink)}
+.strip .got span,.strip .got b,.strip .got i{color:#fff}
+.statline{font-size:15px;color:var(--dim);margin:14px 0 0}
+.board .q{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,32px);margin:26px 0 16px;padding-top:22px;border-top:1px solid var(--line)}
+.posts{margin-top:0}
+.wallet.first{margin-top:0;padding-top:0;border-top:0}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
+.cards a{display:flex;flex-direction:column;gap:12px;height:100%;text-decoration:none}
+.cover{aspect-ratio:3/4;background:var(--soft);border-radius:6px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.cover small{font-size:13px;color:var(--dim)}
+.cover b{font-size:clamp(20px,2.3vw,25px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.cards a:hover .cover{background:#eaeae6}
+.cards .cb{color:var(--dim);font-size:15px;line-height:1.4}
+.cards .btn{margin-top:auto;text-align:center}
+.sechead{padding:0 0 14px}
+.sechead h2{font-size:24px}
+.sechead p{color:var(--dim);margin-top:4px;max-width:60ch;font-size:16px}
+.rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.rows li{border-top:1px solid var(--line)}
+.rows a,.rows .still{display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;padding:16px 0;text-decoration:none}
+.rows .rt{display:block;min-width:0}
+.rows b{display:block;font-weight:600;font-size:19px;line-height:1.3}
+.rows .rt span{display:block;color:var(--dim);font-size:16px;margin-top:2px;max-width:56ch}
+.rows .rm{flex:none;font-size:15px;color:var(--dim);white-space:nowrap}
+.rows a:hover b{text-decoration:underline}
+.rows .still b{color:var(--dim);font-weight:400}
+
+/* places to write */
+.band,.lounge{background:var(--soft)}
+.band{margin-bottom:40px}
+.lounge{margin-top:0}
+.band>.wrap,.lounge>.wrap{padding-top:40px;padding-bottom:44px}
+.label{display:block;font-size:15px;color:var(--dim);margin-bottom:6px}
+.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,40px);letter-spacing:-.01em;max-width:20em}
+.lounge h2{font-size:24px}
+.lounge .lede{color:var(--dim);margin-top:4px;max-width:60ch;font-size:16px}
+.band form,.lounge form,.subs form{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;max-width:620px}
+.band form input,.lounge form input,.subs form input{flex:1 1 220px}
+.posts{list-style:none;margin:0;padding:0;max-width:620px}
+.posts li{padding:11px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.posts li small{display:block;font-size:14px;color:var(--dim);margin-top:1px}
+.posts .none{color:var(--dim)}
+.posts .acts{display:flex;gap:18px;margin-top:2px}
+.posts .acts .linkbtn{padding:11px 0}
+.posts .acts .linkbtn[aria-pressed=true]{color:var(--ink);font-weight:600}
+.replies{list-style:none;margin:2px 0 6px;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.posts .replies li{border:0;padding:5px 0;font-size:16px}
+.replyform{display:flex;gap:8px;margin:4px 0 8px}
+.replyform[hidden]{display:none}
+.replyform input{flex:1 1 160px}
+.gate{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wallet{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);max-width:620px}
+.wallet .balline{font-size:19px;font-weight:600}
+.wallet .rules{list-style:none;margin:10px 0 12px;padding:0}
+.wallet .rules li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:16px}
+.wallet .rules b{font-weight:400;color:var(--dim);white-space:nowrap}
+.wallet .rules .done span{color:var(--dim)}
+
+/* subscribe, sign in, footer */
+.subs .wrap{padding-top:56px;padding-bottom:64px}
+.subs h2{font-size:24px}
+.subs p{color:var(--dim);margin-top:4px;max-width:52ch;font-size:16px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding-top:18px;padding-bottom:44px}
+.signin{max-width:440px;margin:56px 0 80px}
+.signin h1{font-size:32px}
+.signin label{display:block;font-weight:500;font-size:15px;margin:18px 0 5px}
+.signin input{width:100%}
+input[type=password]{background:#fff;border:1px solid #9a9a96;border-radius:6px;padding:10px 12px;font-size:16px;min-width:0}
+.signin .btn{margin-top:20px}
+
+/* reading view */
+.readtop .inner{padding:28px 0 8px}
+.back{font-size:15px;color:var(--dim)}
+.readtop .where{display:block;margin:36px 0 8px;font-size:15px;color:var(--dim)}
+.readtop h1{font-size:clamp(32px,5.4vw,48px);letter-spacing:-.025em;line-height:1.1;max-width:16em}
+.readtop .sub{font-family:var(--serif);font-size:20px;line-height:1.45;margin-top:12px;max-width:36em;color:#3c3c3a}
+article{padding:32px 0 80px}
+article>*+*{margin-top:28px}
+.prose{font-family:var(--serif);font-size:19.5px;line-height:1.65;max-width:34em}
+.prose p{margin:0 0 1.05em}
+.prose p.lead{font-size:22px;line-height:1.5}
+.prose strong{font-weight:600}
+.prose h2{font-family:var(--sans);font-size:21px;margin:1.7em 0 .5em}
+.prose .blank{border-bottom:1.5px solid var(--ink);display:inline-block;min-width:3em}
+.prose .tag{font-family:var(--sans);font-size:15px;color:var(--dim);display:block}
+.prose pre{font-family:var(--sans);font-size:16px;line-height:1.55;background:var(--soft);border-radius:6px;padding:16px 18px;white-space:pre-wrap;margin:0 0 1.1em}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px}
+.slide{scroll-snap-align:start;flex:0 0 min(280px,78vw);aspect-ratio:4/5;background:var(--soft);border-radius:6px;padding:22px 20px;display:flex;flex-direction:column}
+.slide .lab{font-size:13px;color:var(--dim)}
+.slide .big{font-weight:600;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin-top:auto}
+.slide .big em{font-style:normal}
+.slide .big.num{font-size:64px}
+.slide .small{font-size:15px;line-height:1.4;margin:10px 0 auto;color:#3c3c3a}
+.slide .foot{display:flex;justify-content:space-between;padding-top:8px;font-size:13px;color:var(--dim)}
+.deckbtns{display:flex;gap:8px}
+.steps{padding:0 0 0 1.3em;margin:0;max-width:640px}
+.steps li{padding:12px 0 12px 6px;font-size:20px;font-weight:600;line-height:1.3}
+.steps small{display:block;font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.5;margin-top:4px;color:#3c3c3a}
+.ledger{max-width:520px}
+.sqgrid{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.sq{display:block;aspect-ratio:1;background:var(--ink);border:1px solid var(--ink)}
+.sq.part{background:linear-gradient(90deg,var(--ink) 60%,#fff 60%)}
+.sq.gone{background:#fff;border-color:#b5b5b0}
+table.t{width:100%;max-width:720px;border-collapse:collapse;font-size:17px}
+table.t th{text-align:left;font-weight:400;font-size:14px;color:var(--dim);padding:8px 14px 8px 0}
+table.t td{padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+table.t td:first-child{font-weight:600}
+table.t.num td:last-child{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.locked{max-height:280px;overflow:hidden;position:relative}
+.locked::after{content:"";position:absolute;inset:auto 0 0 0;height:170px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.paybox{background:var(--soft);border-radius:6px;padding:18px 20px;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.paybox strong{display:block;font-size:18px;font-weight:600}
+.paybox span{font-size:16px;color:#3c3c3a}
+.paybox .msg{flex-basis:100%;min-height:0}
+.paybox form{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px}
+.paybox form label{display:block;font-size:16px;font-weight:500;margin-bottom:8px}
+.paybox form div{display:flex;gap:8px;flex-wrap:wrap}
+.paybox form input{flex:1 1 200px}
+.sheet{max-width:720px}
+.sheet .step{display:grid;grid-template-columns:32px 1fr;gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.sheet .n{font-size:20px;font-weight:600;line-height:1.3}
+.sheet h2{font-size:20px;line-height:1.3}
+.sheet .why{font-size:16px;color:var(--dim);margin:4px 0 12px}
+.sheet label{display:block;font-size:15px;font-weight:500;margin:14px 0 5px}
+.sheet input[type=text]{width:100%}
+.sheet .opts{display:grid;gap:6px;margin-top:6px}
+.sheet .opts label{font-weight:400;font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline}
+.sheet .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sheet .three>div{background:var(--soft);border-radius:6px;padding:14px;min-width:0}
+.sheet .three b{font-size:15px}
+.sheet .three p{font-size:14.5px;line-height:1.35;min-height:2.7em;color:var(--dim)}
+.sheet .acts,.blanksbox .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.blanksbox{max-width:720px}
+.blanks{font-family:var(--serif);font-size:clamp(22px,3.2vw,30px);line-height:1.7;max-width:24em}
+.blanks input{border:0;border-bottom:1.5px solid var(--ink);border-radius:0;width:min(10em,100%);padding:0 4px;font-family:var(--sans);font-size:.85em;background:var(--soft)}
+.blanks input::placeholder{color:#9a9a96}
+ol.qs{max-width:640px;margin:0;padding:0 0 0 1.3em}
+ol.qs li{padding:10px 0 10px 6px;font-family:var(--serif);font-size:22px;line-height:1.35}
+
+@media (max-width:640px){
+  .rows a{flex-direction:column;gap:4px}
+  .sheet .three{grid-template-columns:1fr}
+  .intro{padding-top:36px}
+  .top{padding:6px 0 0;align-items:center}
+  .wordmark,.top .me{padding:11px 0}
+  .top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:0 22px;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+  .top nav a{padding:11px 0 13px;white-space:nowrap}
+  .back{display:inline-block;padding:11px 0}
+  .readtop .inner{padding-top:10px}
+  .readtop .where{margin-top:14px}
+  .cards{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .book{grid-template-columns:1fr;gap:24px}
+  .book .cover{max-width:190px}
+  .paths a{grid-template-columns:1fr;align-items:start}
+  .paths .btn{justify-self:start;margin-top:8px}
+  .board{padding:16px}
+  .strip{gap:4px}
+  .strip li{min-height:70px;padding:8px 0 6px}
+  .notice{margin-bottom:16px;padding:12px 16px}
+  .board .q{margin:16px 0 12px;padding-top:16px}
+  .page{padding-top:28px}
+}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<footer><div class="wrap">
+  <span>The 98, by Epispace. AI video, for the 98%.</span>
+  <span>Written by Lily in Vancouver. <a href="mailto:contact@epispace.kr">contact@epispace.kr</a>. <a href="#privacy">How your details are used</a></span>
+</div></footer>
+
+<script>
+/* ============ CONTENT. Oldest first. To add an entry, add one record at the end. ============ */
+const squares = () => Array.from({length:26},(_,i)=>`<i class="sq ${i<7?"":i===7?"part":"gone"}" style="animation-delay:${(.5+i*.05).toFixed(2)}s"></i>`).join("");
+const mini = Array.from({length:26},(_,i)=>`<i class="${i<8?"on":""}"></i>`).join("");
+const field = (id,label,ph) => `<label for="${id}">${label}</label><input id="${id}" type="text" autocomplete="off" placeholder="${ph}">`;
+
+const ENTRIES = [
+  {"id":"cost","kind":"guide","date":"2026-12-06","title":"What a 17-second AI video cost me","blurb":"My credit count from one real job. About 70% went to clips I threw away.","preview":"<div class=\"ledger\">\n        <div class=\"sqgrid\" role=\"img\" aria-label=\"26 squares, each 1,000 credits. About 7.6 are filled.\"><i class=\"sq \" style=\"animation-delay:0.50s\"></i><i class=\"sq \" style=\"animation-delay:0.55s\"></i><i class=\"sq \" style=\"animation-delay:0.60s\"></i><i class=\"sq \" style=\"animation-delay:0.65s\"></i><i class=\"sq \" style=\"animation-delay:0.70s\"></i><i class=\"sq \" style=\"animation-delay:0.75s\"></i><i class=\"sq \" style=\"animation-delay:0.80s\"></i><i class=\"sq part\" style=\"animation-delay:0.85s\"></i><i class=\"sq gone\" style=\"animation-delay:0.90s\"></i><i class=\"sq gone\" style=\"animation-delay:0.95s\"></i><i class=\"sq gone\" style=\"animation-delay:1.00s\"></i><i class=\"sq gone\" style=\"animation-delay:1.05s\"></i><i class=\"sq gone\" style=\"animation-delay:1.10s\"></i><i class=\"sq gone\" style=\"animation-delay:1.15s\"></i><i class=\"sq gone\" style=\"animation-delay:1.20s\"></i><i class=\"sq gone\" style=\"animation-delay:1.25s\"></i><i class=\"sq gone\" style=\"animation-delay:1.30s\"></i><i class=\"sq gone\" style=\"animation-delay:1.35s\"></i><i class=\"sq gone\" style=\"animation-delay:1.40s\"></i><i class=\"sq gone\" style=\"animation-delay:1.45s\"></i><i class=\"sq gone\" style=\"animation-delay:1.50s\"></i><i class=\"sq gone\" style=\"animation-delay:1.55s\"></i><i class=\"sq gone\" style=\"animation-delay:1.60s\"></i><i class=\"sq gone\" style=\"animation-delay:1.65s\"></i><i class=\"sq gone\" style=\"animation-delay:1.70s\"></i><i class=\"sq gone\" style=\"animation-delay:1.75s\"></i></div>\n        <p class=\"fine\" style=\"margin-top:12px\">Each square is 1,000 credits. The filled squares made it into the final video. The empty ones I threw away.</p>\n      </div>\n      <table class=\"t num\">\n        <tr><td>Credits I spent</td><td>about 25,900</td></tr></table>"},
+  {"id":"camera-words","kind":"guide","date":"2026-12-16","title":"Four camera words, and how to write the sentence","blurb":"You don't need film school. Four words cover most first videos.","preview":"<table class=\"t\">\n        <tr><th>Say this</th><th>You get</th></tr>\n        <tr><td>wide shot</td><td>The whole scene, far enough to see the place.</td></tr>\n        <tr><td>close-up</td><td>A face or an object, close.</td></tr>\n        <tr><td>static shot</td><td>The camera stays still.</td></tr></table>"},
+  { id:"three-shots", kind:"worksheet", date:"2026-12-23", title:"My first video, in three shots",
+    blurb:"The paper we fill in at my meetup. Why, who, three shots, then a date.",
+    plate:["p-pap",`<div class="frames"><i>1</i><i>2</i><i>3</i></div>`],
+    body:`<div class="sheet">
+        <div class="step"><div class="n">1</div><div>
+          <h2>Why are you making it?</h2><p class="why">Think before you make anything. You keep going when you have a reason.</p>
+          ${field("w-do","What do you do?","I write and draw picture books")}
+          ${field("w-why","Why do you want a video?","I want to show the bear in my book moving")}
+          <label>Why not just film it on your phone?</label>
+          <div class="opts">
+            <label><input type="checkbox" id="w-r1"> The scene doesn't exist in real life</label>
+            <label><input type="checkbox" id="w-r2"> It already happened, or I can't go there</label>
+            <label><input type="checkbox" id="w-r3"> A face or a place is hard to film</label>
+            <label><input type="checkbox" id="w-r4"> I can film it on my phone (then filming is faster)</label>
+          </div>
+        </div></div>
+        <div class="step"><div class="n">2</div><div>
+          <h2>Who is it for?</h2><p class="why">Pick one face you can picture. Only one.</p>
+          ${field("w-who","The one person I want to show this to","A mom choosing a bedtime book")}
+          ${field("w-after","One thing I want them to do after","Read the first page")}
+          ${field("w-where","Where will they see it?","Instagram, a link in a chat, YouTube, in my shop")}
+        </div></div>
+        <div class="step"><div class="n">3</div><div>
+          <h2>Split it into three shots</h2><p class="why">About 8 seconds in total. Stick figures are fine.</p>
+          <div class="three">
+            <div><b>Shot 1</b><p>Start with what that person is wondering.</p>${field("w-1t","Line on screen","Will my kid listen to the end?")}${field("w-1s","What we see","A wide-awake child under a blanket")}</div>
+            <div><b>Shot 2</b><p>Show your answer as a scene.</p>${field("w-2t","Line on screen","When the bear yawns, kids yawn too")}${field("w-2s","What we see","The bear in the book yawns wide")}</div>
+            <div><b>Shot 3</b><p>Tell them what to do next.</p>${field("w-3t","Line on screen","Read the first page")}${field("w-3s","What we see","A closed book beside a sleeping child")}</div>
+          </div>
+        </div></div>
+        <div class="step"><div class="n">4</div><div>
+          <h2>Hand it to someone</h2><p class="why">Ask them to be the person from step 2 and read from shot 1. Would they watch to the end? If they would skip, at which shot, and why in one line?</p>
+          ${field("w-skip","What they said","Skipped at shot 2. Didn't get why the bear matters.")}
+        </div></div>
+        <div class="step"><div class="n">5</div><div>
+          <h2>Make one shot first</h2><p class="why">One shot is a start.</p>
+          ${field("w-first","Which shot, and by when?","Shot 1, by Friday")}
+          <div class="acts"><button class="btn" type="button" id="copySheet">Copy my worksheet</button><span class="msg" id="sheetMsg" role="status"></span></div>
+        </div></div>
+      </div>
+      <p class="fine">The grey text in each box is an example from the paper version. What you type stays on this page. Stuck? Email contact@epispace.kr.</p>` },
+  { id:"note-meetup-7", kind:"note", date:"2026-12-23", title:"Nobody got stuck on the three shots",
+    quote:"Who is this for?", meet:"Meetup 07",
+    blurb:"People could describe their three shots right away. They stopped one step earlier.",
+    plate:["p-pap",""],
+    body:`<div class="prose">
+      <p class="lead">I changed the worksheet for this meetup. Three blanks first, then the three shots.</p>
+      <p>People could talk through their three shots right away. Where they stopped was every blank with a person in it. Who is this for? What does that person ask you?</p>
+      <h2>What I told them</h2>
+      <p>The question a customer already asked you is the best video you can make. You don't have to invent a topic. Someone already gave it to you.</p>
+      <h2>Where the computer got in the way</h2>
+      <p>Installing an app, finding the right site, digging for an email. That is where people slowed down, not in the AI part.</p>
+      <p>One small thing landed well: talking into the notes app on a phone instead of typing.</p>
+      <h2>What I changed after</h2>
+      <p>The three blanks are now the first thing on the page. <a href="#three-blanks">You can fill them in here.</a></p>
+    </div>` },
+  { id:"note-meetup-8", kind:"note", date:"2026-12-27", title:"People put a whole day into three shots",
+    quote:"One thing per video.", meet:"Meetup 08",
+    blurb:"What I saw on the worksheets, and the one thing I kept repeating.",
+    plate:["p-sky",""],
+    body:`<div class="prose">
+      <p class="lead">We sketched three shots on paper again. Most sheets had a whole day in them: opening up, the work, the product, closing time.</p>
+      <p>So I said the same thing over and over. <strong>One thing per video.</strong> Pick one.</p>
+      <h2>You don't have to generate everything</h2>
+      <p>I said this too: a lot of things don't need AI video at all. Film it, and let AI do the editing. That is often the fastest way. I don't think making 100% of a video with AI is where the value is.</p>
+      <h2>Paying is buying time</h2>
+      <p>Someone asked what paying gets you. My answer was time. I once made a 15-second video with code only, to avoid spending credits. It took me four hours. <a href="#buying-time">More on that here.</a></p>
+    </div>` },
+  {"id":"where-to-start","kind":"guide","date":"2026-12-27","title":"Which tool to start with","blurb":"One place to start for free, and what to know about three others. Checked Dec 27, 2026.","preview":"<div class=\"prose\">\n        <p class=\"lead\">Start with Google Flow. You get 50 credits every day without a subscription. They don't carry over to the next day.</p></div>"},
+  {"id":"start-here","kind":"guide","date":"2026-12-27","title":"Start here: the order","blurb":"Four steps. The tool comes third.","preview":"<ol class=\"steps\">\n        <li><div>Who is it for?<small>Write the person you want to show it to in one line.</small></div></li></ol>"},
+  { id:"eight-questions", kind:"worksheet", date:"2026-12-22", title:"Eight questions before your first video",
+    blurb:"I send these before people come to my meetup. Answer them in any order.",
+    plate:["p-ink",`<div class="huge">8</div>`],
+    body:`<ol class="qs">
+        <li>What do you do?</li>
+        <li>Why do you want to make a video?</li>
+        <li>Who is it for?</li>
+        <li>What should they do after watching?</li>
+        <li>Where will they see it?</li>
+        <li>How do you explain what you do right now?</li>
+        <li>Why can't you just film it on your phone?</li>
+        <li>Whose videos do you keep watching?</li>
+      </ol>
+      <p class="fine">One of these also shows up on the front page every day as today's question.</p>` },
+  { id:"issue-01", kind:"issue", n:"01", date:"2026-12-28", title:"You probably don't need to generate it.",
+    blurb:"For shop owners who keep hearing they should post AI videos.",
+    plate:["p-ink",`<div class="huge">70%</div><div class="slides"><i></i><i></i><i></i></div>`],
+    body:`<div><div class="deck" id="deck" tabindex="0" aria-label="Issue 01 as a carousel">
+      ${[
+        ["AI video, for the 98%. Issue 1","You probably don't need to <em>generate it.</em>","For shop owners who keep hearing they should post AI videos.",""],
+        ["What it cost me","70%","of the credits I paid for went to clips I threw away.","num"],
+        ["1 of 3","If it has to be <em>real, film it.</em>","Your food. Your space. Your face. Shoot it on your phone. Then let AI help with the edit.",""],
+        ["2 of 3","Fill three blanks <em>before you make anything.</em>","The person I want to reach is ____. They often ask me ____. After watching, I want them to ____.",""],
+        ["3 of 3","<em>One thing</em> per video.","Not your menu, your story and your hours. Pick one.",""],
+        ["Use it","Test <em>5 seconds</em> first.","My most expensive mistake was generating a 16-second clip. Twice.",""],
+        ["Skip it","An AI walk-through of your <em>real space.</em>","Walls bend. Rooms change shape. People notice.",""],
+        ["Your turn","Send me your <em>three blanks.</em>","DM them to me. I read every one.",""]
+      ].map((s,i)=>`<div class="slide"><span class="lab">${s[0]}</span><div class="big ${s[3]}">${s[1]}</div><p class="small">${s[2]}</p><div class="foot"><span>The 98</span><span>${i+1}/8</span></div></div>`).join("")}
+    </div>
+    <div class="deckbtns"><button class="btn line" type="button" data-deck="-1">Previous</button><button class="btn line" type="button" data-deck="1">Next</button></div></div>
+    <div class="prose">
+      <p class="lead">I host a small AI video meetup in Vancouver. Most people who come run their own business. They all want to make AI videos.</p>
+      <p>Here's what I keep telling them: a lot of the time, you don't need to.</p>
+      <p><strong>1. If it has to be real, film it.</strong> Your space, your product, your work. When AI generates those, something bends a little, and people notice now. Film it on your phone. Let AI do the editing.</p>
+      <p><strong>2. Before you make anything, fill in three blanks.</strong> The person I want to reach is <span class="blank">&nbsp;</span>. They often ask me <span class="blank">&nbsp;</span>. After watching, I want them to <span class="blank">&nbsp;</span>. At my meetups, nobody got stuck on the tool. They got stuck here. <a href="#three-blanks">Fill them in here.</a></p>
+      <p><strong>3. One thing per video.</strong> When people sketched three shots on paper, they put a whole day into them. Pick one.</p>
+      <p><span class="tag">Use it</span>If you do generate a clip, make 5 seconds first. I once made a 16-second clip in one go, twice. That was my most expensive mistake.</p>
+      <p><span class="tag">Skip it</span>An AI walk-through of your real space. If a wall bends, the whole thing looks fake.</p>
+      <p><span class="tag">What it cost me</span>I made a 17-second video for a real business. About 70% of what I spent went to takes I threw away. <a href="#cost">Here is the count.</a></p>
+      <p>Send me your three blanks. I read every one.</p>
+      <p>Lily</p>
+    </div>` },
+  { id:"three-blanks", kind:"worksheet", date:"2026-12-28", title:"The three blanks",
+    blurb:"Fill these in before you open any AI tool. It takes two minutes.",
+    plate:["p-sky",`<div class="lines"><i data-t="who"></i><i data-t="what they ask"></i><i data-t="what they do next"></i></div>`],
+    body:`<div class="blanksbox"><div class="blanks">
+        The person I want to reach is <input id="b1" type="text" autocomplete="off" placeholder="who?" aria-label="The person I want to reach is">.
+        They often ask me <input id="b2" type="text" autocomplete="off" placeholder="what?" aria-label="They often ask me">.
+        After watching, I want them to <input id="b3" type="text" autocomplete="off" placeholder="do what?" aria-label="After watching, I want them to">.
+      </div>
+      <div class="acts"><button class="btn" type="button" id="copyBlanks">Copy my three blanks</button><span class="msg" id="copyMsg" role="status"></span></div></div>
+      <div class="prose">
+        <h2>Why these three</h2>
+        <p>At two meetups in a row, nobody got stuck on the three shots. They got stuck on the blank with a person in it. So this comes before any tool.</p>
+        <p>The second blank is the useful one. A question a customer already asked you is a video topic you don't have to invent.</p>
+        <p>When all three are filled, go to <a href="#three-shots">the three-shot worksheet</a>.</p>
+      </div>` },
+  {"id":"five-seconds","kind":"guide","date":"2026-12-28","title":"The 5-second test","blurb":"What to do before you pay for a full clip.","preview":"<ol class=\"steps\">\n        <li><div>Make 5 seconds first.<small>Not the whole clip. Three to five seconds is enough.</small></div></li></ol>"},
+  {"id":"buying-time","kind":"guide","date":"2026-12-28","title":"Paying for AI is buying time","blurb":"What you get when you pay, and where to spend it.","preview":"<div class=\"prose\">\n      <p class=\"lead\">People at my meetup ask the same two things. If I pay, how much more can I do? And where should I pay?</p>\n      <h2>What you are paying for</h2></div>"},
+];
+ENTRIES.sort((a,b)=> a.date.localeCompare(b.date));
+ENTRIES.forEach(e=>{ if(e.kind==="guide") e.price = 200; });   /* credits to unlock and download a library guide */
+ENTRIES.forEach((e,i)=> e.no = String(i+1).padStart(3,"0"));
+const BOOK = { title:"Before your first AI video", ids:["start-here","where-to-start","camera-words","five-seconds","cost","buying-time"] };
+ENTRIES.forEach(e=>{ const i = BOOK.ids.indexOf(e.id); if(i>=0) e.ch = i+1; });
+const KIND = {
+  issue:{label:"Issue", hash:"issues"}, worksheet:{label:"Worksheet", hash:"worksheets"},
+  guide:{label:"Library", hash:"library"}, note:{label:"Meetup note", hash:"notes"} };
+/* One of Lily's eight questions per day. */
+const QUESTIONS = ["What do you do? One line.","Why do you want to make a video?","Who is the one person you want to show it to?","What should they do after watching?","Where will they see it?","How do you explain what you do right now?","Why can't you just film it on your phone?","Whose videos do you keep watching?"];
+
+/* ============ SAVED ON THIS DEVICE ONLY (draft). Sign-in, credits, lounge lines, answers. ============ */
+const API_URL = "https://script.google.com/macros/s/AKfycbxVZNv8jB6V-SUv63Q2XSHcrMv-acr-8V_eZ3ebIfof8oyw6f3tGGLXhyt3pVQy8P06/exec";   /* Empty: draft, everything stays on this device. On the real site this is the address of the Google Sheet program. */
+const LIVE = !!API_URL;
+const KEY = "for98-v2";
+const localDay = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+let today = localDay(), dayIndex = 0, question = "";
+const setDay = d => { today = d; dayIndex = Math.floor(new Date(today+"T12:00:00").getTime()/86400000); question = QUESTIONS[dayIndex % QUESTIONS.length]; };
+setDay(today);
+/* What this device remembers between visits: who is signed in (a session token, never the password), the last numbers shown, and worksheet answers. */
+let S = { credits:0, visit:"", loungeDay:"", owned:[], days:[], lounge:[], form:{}, user:null, token:"" };
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(_){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){} };
+const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const BODY = {};   /* opened chapter text, by id */
+let visitNote = "";
+/*LOCAL-START*/
+const localApi = () => ({ ok:false, error:"setup", message:"The site is not connected yet." });
+/*LOCAL-END*/
+/* Every change goes through here. On the real site it is sent to the Google Sheet program; in the draft the same rules run on this device. */
+async function api(action, data){
+  const req = Object.assign({ action, token:S.token }, data);
+  let r;
+  document.body.classList.add("busy");
+  try{
+    if(LIVE){ const res = await fetch(API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(req) }); r = await res.json(); }
+    else r = localApi(req);
+  }catch(_){ r = { ok:false, error:"network", message:"Couldn’t reach the site. Check your connection and try again." }; }
+  document.body.classList.remove("busy");
+  if(r.ok){
+    if(r.today) setDay(r.today);
+    if(r.token) S.token = r.token;
+    if("user" in r){
+      if(r.user){ S.user = { name:r.user.name }; ["credits","visit","loungeDay","owned","days"].forEach(k=> S[k] = r.user[k]); if(r.note) visitNote = r.note; }
+      else { S.user = null; S.token = ""; Object.assign(S, { credits:0, visit:"", loungeDay:"", owned:[], days:[] }); }
+    }
+    if(r.posts) S.lounge = r.posts;
+    if(r.body) BODY[r.id] = r.body;
+    save();
+  } else if(r.error === "auth"){ S.user = null; S.token = ""; save(); }
+  return r;
+}
+const num = n => n.toLocaleString("en-CA");
+
+const view = document.getElementById("view");
+const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("en-CA",{year:"numeric",month:"short",day:"numeric"});
+const of = k => ENTRIES.filter(e=>e.kind===k).sort((a,b)=> b.date.localeCompare(a.date) || b.no.localeCompare(a.no));
+const topbar = cur => { const l=(h,t)=>`<a href="#${h}"${cur===h?' aria-current="page"':""}>${t}</a>`; return `${LIVE?"":`<div class="draft">Draft. Only you can see this. Nothing here is public or connected.</div>`}
+  <div class="wrap"><div class="top">
+    <a class="wordmark" href="#home">The 98 <small>by Epispace</small></a>
+    <nav aria-label="Pages">${l("lounge","Lounge")}${l("library","Ebooks")}${l("worksheets","Worksheets")}${l("issues","Issues")}${l("notes","Together")}${l("subscribe","Email")}</nav>
+      ${S.user ? `<a class="me" href="#desk" id="meChip"${cur==="desk"?' aria-current="page"':""}></a>` : `<a class="me" href="#signin">Sign in</a>`}
+  </div></div>`; };
+const paintMe = () => { const c = document.getElementById("meChip"); if(c) c.textContent = "My desk, "+num(S.credits)+" credits"; };
+
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+const dstr = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const mine = () => S.user ? S.lounge.filter(p=>p.n===S.user.name) : [];
+const myDays = () => new Set(S.days||[]);
+const streak = () => { const s=myDays(); let n=0; const d=new Date(today+"T12:00:00"); if(!s.has(today)) d.setDate(d.getDate()-1); while(s.has(dstr(d))){ n++; d.setDate(d.getDate()-1); } return n; };
+const strip = () => { const s=myDays(); let h=""; for(let i=-6;i<=0;i++){ const d=new Date(today+"T12:00:00"); d.setDate(d.getDate()+i); const k=dstr(d), got=s.has(k);
+  h+=`<li class="${i===0?"now":""}${i>0?" later":""}${got?" got":""}"><span>${d.toLocaleDateString("en-CA",{weekday:"short"})}</span><b>${d.getDate()}</b><i>${got?"✓":i===0?"today":""}</i></li>`; } return `<ol class="strip" aria-label="Your stamps for the last seven days">${h}</ol>`; };
+function card(e){ const own = S.owned.includes(e.id);
+  return `<li><a href="#${e.id}"><span class="cover"><small>The 98</small><b>${e.title}</b><small>Ebook</small></span><span class="cb">${e.blurb}</span><span class="btn${own?" line":""}">${own?"Open":e.price+" credits"}</span></a></li>`; }
+function row(e){
+  const meta = e.price ? (S.owned.includes(e.id) ? "Yours" : e.price+" credits") : (e.meet ? e.meet+", " : "")+fmt(e.date);
+  return `<li><a href="#${e.id}"><span class="rt"><b>${e.title}</b><span>${e.blurb}</span></span><span class="rm">${meta}</span></a></li>`;
+}
+const rows = (k, extra) => `<ul class="rows">${of(k).map(row).join("")}${extra||""}</ul>`;
+
+function fill(ul, items, empty){
+  ul.textContent = "";
+  if(!items.length){ const li=document.createElement("li"); li.className="none"; li.textContent=empty; ul.append(li); return; }
+  items.slice().reverse().forEach(p=>{ const li=document.createElement("li"); const t=document.createElement("span"); t.textContent=p.t; const s=document.createElement("small"); s.textContent=(p.n||"You")+", "+fmt(p.d); li.append(t,s); ul.append(li); });
+}
+function feed(ul){
+  const mk = (tag, text, cls) => { const x = document.createElement(tag); if(text!=null) x.textContent = text; if(cls) x.className = cls; return x; };
+  ul.textContent = "";
+  if(!S.lounge.length){ ul.append(mk("li","No lines yet.","none")); return; }
+  const me = S.user && S.user.name;
+  S.lounge.slice().reverse().forEach(p=>{
+    const li = mk("li"), likes = p.likes || [], replies = p.replies || [], liked = !!me && likes.includes(me);
+    li.append(mk("span", p.t), mk("small", (p.n||"You")+", "+fmt(p.d)));
+    const acts = mk("div", null, "acts");
+    const lb = mk("button", (liked?"Liked":"Like")+(likes.length?" "+likes.length:""), "linkbtn"); lb.type = "button"; lb.setAttribute("aria-pressed", liked);
+    const rb = mk("button", "Reply"+(replies.length?" "+replies.length:""), "linkbtn"); rb.type = "button";
+    const form = mk("form", null, "replyform"); form.hidden = true;
+    const inp = mk("input"); inp.type = "text"; inp.maxLength = 160; inp.placeholder = "Write a reply"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Reply to "+(p.n||"this line"));
+    const sb = mk("button", "Reply", "btn line"); sb.type = "submit"; form.append(inp, sb);
+    lb.onclick = async ()=>{ if(!S.user){ location.hash = "#signin"; return; } await api("like", { id:p.id }); if(!S.user){ location.hash = "#signin"; return; } feed(ul); };
+    rb.onclick = ()=>{ if(!S.user){ location.hash = "#signin"; return; } form.hidden = !form.hidden; if(!form.hidden) inp.focus(); };
+    form.onsubmit = async ev=>{ ev.preventDefault(); const v = inp.value.trim(); if(!v) return; const r = await api("reply", { id:p.id, text:v }); if(!S.user){ location.hash = "#signin"; return; } if(r.ok) feed(ul); else inp.placeholder = r.message; };
+    acts.append(lb, rb); li.append(acts);
+    if(replies.length){ const rl = mk("ul", null, "replies"); replies.forEach(r=>{ const x = mk("li"); x.append(mk("span", r.t), mk("small", r.n+", "+fmt(r.d))); rl.append(x); }); li.append(rl); }
+    li.append(form); ul.append(li);
+  });
+}
+const gate = what => `<div class="gate"><a class="btn" href="#signin">Sign in</a><span class="fine">Sign in to ${what}. You get 100 credits for it.</span></div>`;
+
+const subBox = t => `<div class="subbox"><h2>${t}</h2><p>No tool news. One thing you can use, one thing you can skip, and what it cost me.</p>
+  <form id="subForm" novalidate><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" aria-label="Email address"><button class="btn" type="submit">Sign me up</button></form>
+  <p class="msg" id="subMsg" role="status" style="margin-top:10px"></p><p class="fine" style="margin-top:8px">Your email is only used to tell you a new issue is out. <a href="#privacy">How your details are used</a></p></div>`;
+function bindSub(){ const f = document.getElementById("subForm"); if(!f) return; f.addEventListener("submit", async ev=>{
+  ev.preventDefault(); const v = document.getElementById("email").value.trim(), m = document.getElementById("subMsg");
+  if(!/^\S+@\S+\.\S+$/.test(v)){ m.textContent = "That doesn’t look like an email address. Check it and try again."; return; }
+  if(!LIVE){ m.textContent = "This is a draft. Sign-ups are not connected yet, so nothing was saved or sent."; return; }
+  const r = await api("subscribe", { email:v });
+  m.textContent = r.ok ? "You’re on the list. You’ll get an email when the next issue is out." : r.message; }); }
+function home(page){
+  const latest = of("issue")[0];
+  const $ = id => document.getElementById(id);
+  const head = (t,p,say) => `<div class="pagehead">${say?`<p class="hook">${say}</p>`:""}<h1>${t}</h1><p>${p}</p></div>`;
+  const todayBox = `<span class="label">Today’s question, ${fmt(today)}</span>
+    <h2>${question}</h2>
+    <p class="more"><a class="btn" href="#lounge">Answer in the lounge</a></p>`;
+  const path = (hash,say,then,label) => `<li><a href="#${hash}"><span class="say">${say}</span><span class="then">${then}</span><span class="btn line">${label}</span></a></li>`;
+  const n = k => of(k).length;
+  const PAGES = {
+    home: () => `<div class="wrap">
+        <p class="intro">AI video, sorted for people with a shop to run. Written by Lily in Vancouver.</p>
+        <p class="heard">Three things people keep telling me at my AI video meetup.</p>
+        <ul class="paths">
+          ${path("library","“I don’t know where to start. Which tool? I don’t even know the words.”","Just starting? The ebook covers what to do first, which tool to open, and what it costs.","Open the ebook")}
+          ${path("worksheets","“It never comes out the way I want. So I start, stop, start, stop.”","Making one and it isn’t working? Fill in a worksheet before you generate again.","Open the worksheets")}
+          ${path("notes","“Am I even doing this right? I make these alone and there’s nobody to ask.”","Can’t keep going alone? Do it with us, one line a day.","Do it together")}
+        </ul>
+      </div>
+      <section class="band"><div class="wrap">${todayBox}</div></section>
+      <div class="wrap">
+        <div class="sechead"><h2>Latest issue</h2></div>
+        ${rows("issue")}
+        ${subBox("Get an email when a new issue is out")}
+      </div>`,
+    issues: () => `<div class="wrap page">${head("Issues","One idea per issue. What to use, what to skip, what it cost.")}
+      ${rows("issue", `<li><span class="still"><span class="rt"><b>Issue 2 is being written.</b></span><span class="rm">Date not set</span></span></li>`)}</div>`,
+    worksheets: () => `<div class="wrap page">${head("Worksheets","For when you are making one and it isn’t working. These are the papers we fill in at my meetup. Type into them here, then copy your answers. Free.","“It never comes out the way I want. So I start, stop, start, stop.”")}${rows("worksheet")}</div>`,
+    library: () => `<div class="wrap page">${head("Ebooks","For when you are just starting. One ebook so far."+(S.user?" You have "+num(S.credits)+" credits.":""),"“Credits get thrown away, so it’s hard to even try.”")}
+      <div class="book">
+        <div class="cover"><small>The 98</small><b>${BOOK.title}</b><small>Six short chapters</small></div>
+        <div>
+          <h2>${BOOK.title}</h2>
+          <p class="about">What to do first, which tool to open, the few words you need, and what it costs. Read them in order or pick the one you need. Each chapter opens and downloads for 200 credits.</p>
+          <ol class="rows chapters">${BOOK.ids.map(id=>{ const e = ENTRIES.find(x=>x.id===id), own = S.owned.includes(id); return `<li><a href="#${id}"><span class="rt"><b>${e.ch}. ${e.title}</b><span>${e.blurb}</span></span><span class="rm">${own?"Opened":e.price+" credits"}</span></a></li>`; }).join("")}</ol>
+        </div>
+      </div></div>`,
+    notes: () => `<div class="wrap page">${head("Do it together","For when you can’t keep going alone. I host a small AI video meetup in Vancouver. We fill in one sheet of paper and decide on one shot to make first.","“Am I even doing this right? I make these alone and there’s nobody to ask.”")}
+      <ul class="rows">
+        <li><a href="#lounge"><span class="rt"><b>Every day, in the lounge</b><span>One question a day. Answer in one line, read what others wrote, collect a stamp.</span></span><span class="rm">Open</span></a></li>
+        <li><span class="still"><span class="rt"><b>On Zoom</b><span>The first Zoom meetup is coming. The date will be posted here and in the lounge.</span></span><span class="rm">Date not set</span></span></li>
+      </ul>
+      <h2 class="sub">Notes from past meetups</h2>
+      ${rows("note")}</div>`,
+    lounge: () => `<div class="wrap page">${head("Lounge","Answer today’s question in one line. Every day you post gets a stamp.")}
+      <div class="notice"><h2>From Lily</h2><ul><li>Issue 2 is being written.</li><li>The first Zoom meetup is coming. The date is not set yet.</li></ul></div>
+      <div class="board">
+        <div id="stampBox"></div>
+        <p class="statline" id="statLine"></p>
+        <h2 class="q">${question}</h2>
+        ${S.user ? `<form id="lngForm" novalidate><input id="lng" type="text" autocomplete="off" maxlength="160" placeholder="One line is enough" aria-label="Your line"><button class="btn" type="submit">Post</button></form><p class="msg" id="lngMsg" role="status"></p>` : gate("post a line")}
+      </div>
+      <h2 class="sub">Recent lines</h2>
+      <ul class="posts" id="lngList"></ul></div>`,
+    desk: () => !S.user ? `<div class="wrap page">${head("My desk","Your credits, stamps, opened ebooks and lines are kept here.")}${gate("use your desk")}</div>`
+      : `<div class="wrap page">${head(esc(S.user.name)+"’s desk","Your credits, stamps, opened ebooks and lines.")}
+      <div class="wallet first">
+        <p class="balline"><span id="walletWho"></span>: <span id="bal"></span></p>
+        <p class="statline" id="statLine"></p>
+        <ul class="rules" id="rules"></ul>
+        <p class="msg">${visitNote}</p>
+      </div>
+      <h2 class="sub">Chapters you opened</h2>
+      ${S.owned.length ? `<ul class="rows">${BOOK.ids.map(id=>ENTRIES.find(e=>e.id===id)).filter(e=>S.owned.includes(e.id)).map(row).join("")}</ul>` : `<p class="fine">None yet. <a href="#library">Go to the ebook.</a></p>`}
+      <h2 class="sub">Your lines</h2>
+      <ul class="posts" id="myList"></ul>
+      ${LIVE?"":`<p class="fine" style="margin-top:28px">In this draft, your sign-in, credits and lines are saved on this device only. Nobody else sees them yet.</p>`}
+      <p style="margin-top:10px"><button class="linkbtn" type="button" id="signout">Sign out</button></p></div>`,
+    subscribe: () => `<div class="wrap page">${head("Get an email when a new issue is out","No tool news. One thing you can use, one thing you can skip, and what it cost me.")}
+      <form id="subForm" novalidate>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" aria-label="Email address">
+        <button class="btn" type="submit">Sign me up</button>
+      </form>
+      <p class="msg" id="subMsg" role="status" style="margin-top:10px"></p>
+      <p class="fine" style="margin-top:8px">Your email is only used to tell you a new issue is out. <a href="#privacy">How your details are used</a></p></div>`,
+    privacy: () => `<div class="wrap page">${head("How your details are used","Short version: I keep as little as I can, and I don’t pass it on.")}
+      <article class="plain">
+        <h2>What is kept</h2>
+        <ul>
+          <li><b>If you make an account:</b> your nickname, your credits and stamps, the chapters you opened, and the lines, replies and likes you post. Your password is not kept. Only a scrambled value made from it is, and it can’t be turned back into your password.</li>
+          <li><b>If you ask for emails:</b> your email address and the date you signed up.</li>
+          <li><b>On your own device:</b> a sign-in key so you stay signed in, and what you typed into the worksheets. Worksheet answers never leave your device.</li>
+        </ul>
+        <h2>Where it is kept</h2>
+        <p>In a private Google Sheet that only Lily can open. The page itself is served by GitHub, and the fonts by Google, so those two companies see the usual technical details of a visit, such as your IP address.</p>
+        <h2>What it is used for</h2>
+        <ul>
+          <li>Your account details run your account. Nothing else.</li>
+          <li>Lines, replies and likes in the lounge are public. Anyone can read them next to your nickname, so don’t post anything private.</li>
+          <li>Your email is used to tell you a new issue is out. It is not sold, shared, or used for anything else.</li>
+        </ul>
+        <h2>What is not here</h2>
+        <p>No ads, no tracking tools, no cookies.</p>
+        <h2>Taking it back</h2>
+        <p>To stop the emails, or to have your account, your lines or your email address deleted, email <a href="mailto:contact@epispace.kr">contact@epispace.kr</a> with your nickname or email address. It will be removed.</p>
+        <p class="fine">Last updated ${fmt("2026-12-29")}.</p>
+      </article></div>`
+  };
+  view.innerHTML = topbar(page) + PAGES[page]();
+
+  const paint = () => {
+    paintMe();
+    if($("bal")){
+      $("bal").textContent = num(S.credits);
+      $("walletWho").textContent = "Credits";
+      const rule = (text,done) => `<li class="${done?"done":""}"><span>${text}</span><b>${done?"done today":"+100"}</b></li>`;
+      $("rules").innerHTML = rule("Sign in, once a day", S.visit===today) + rule("Post today’s line in the lounge", S.loungeDay===today) + `<li><span>Open and download an ebook chapter</span><b>−200</b></li>`;
+    }
+    if($("stampBox")) $("stampBox").innerHTML = strip();
+    if($("statLine")){ const m = today.slice(0,7), c = [...myDays()].filter(d=>d.startsWith(m)).length, k = streak();
+      $("statLine").textContent = S.user ? new Date(today+"T12:00:00").toLocaleDateString("en-CA",{month:"long"})+" stamps: "+c+". Days in a row: "+k+"." : "Sign in to collect stamps."; }
+    if($("lngList")) feed($("lngList"));
+    if($("myList")) fill($("myList"), mine(), "No lines yet.");
+  };
+  paint();
+  if($("lngForm")) $("lngForm").addEventListener("submit", async ev=>{
+    ev.preventDefault();
+    const t = $("lng").value.trim(), m = $("lngMsg");
+    if(!t){ m.textContent = "Write a line first."; return; }
+    m.textContent = "Posting.";
+    const r = await api("post", { text:t });
+    if(!S.user){ location.hash = "#signin"; return; }
+    if(!r.ok){ m.textContent = r.message; return; }
+    m.textContent = r.earned ? "Posted and stamped. +100 credits." : "Posted and stamped. You already got today’s credits for this.";
+    $("lng").value = ""; paint();
+    if(want && !S.owned.includes(want.id) && S.credits >= want.price){ const a = document.createElement("a"); a.href = "#"+want.id; a.textContent = "You have enough for “"+want.title+"” now. Open it."; m.append(" ", a); }
+  });
+  if($("signout")) $("signout").onclick = async ()=>{ await api("signout"); S.user = null; S.token = ""; save(); visitNote = ""; route(); };
+  bindSub();
+  window.scrollTo(0,0);
+}
+
+let siMode = "in";
+function signin(){
+  const $ = id => document.getElementById(id), isNew = siMode==="new";
+  view.innerHTML = `${topbar()}<div class="wrap"><form class="signin" id="siForm" novalidate>
+      <h1>${isNew ? "Create an account" : "Sign in"}</h1>
+      <p style="margin-top:10px">${isNew ? "Pick a nickname and a password. No email needed. With an account you can post in the lounge, collect stamps and credits, and open the ebook." : "Use the nickname and password you signed up with."}</p>
+      <label for="si-name">Nickname</label><input id="si-name" type="text" autocomplete="username" maxlength="20" placeholder="${isNew ? "Up to 20 characters" : ""}">
+      <label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="${isNew ? "new-password" : "current-password"}" maxlength="100" placeholder="${isNew ? "At least 8 characters" : ""}">
+      ${isNew ? `<label for="si-pass2">Password again</label><input id="si-pass2" type="password" autocomplete="new-password" maxlength="100">` : ""}
+      <button class="btn" type="submit">${isNew ? "Create account" : "Sign in"}</button>
+      <p class="msg" id="siMsg" role="status" style="margin-top:10px"></p>
+      <p style="margin-top:8px"><button class="linkbtn" type="button" id="siSwitch">${isNew ? "I already have an account" : "New here? Create an account"}</button></p>
+      ${isNew ? `<p class="fine" style="margin-top:14px"><a href="#privacy">How your details are used</a></p>` : ""}
+      ${isNew ? `<p class="fine" style="margin-top:6px">There is no email on file, so a forgotten password can’t be reset.${LIVE?"":" Draft: accounts are saved on this device only."}</p>` : ""}
+    </form></div>`;
+  $("siSwitch").onclick = ()=>{ siMode = isNew ? "in" : "new"; signin(); };
+  $("siForm").addEventListener("submit", async ev=>{
+    ev.preventDefault();
+    const m = $("siMsg"), name = $("si-name").value.trim(), pw = $("si-pass").value;
+    if(isNew){
+      if(!name){ m.textContent = "Pick a nickname first."; return; }
+      if(pw.length < 8){ m.textContent = "Use at least 8 characters for the password."; return; }
+      if(pw !== $("si-pass2").value){ m.textContent = "The two passwords don’t match."; return; }
+    }
+    m.textContent = isNew ? "Creating your account." : "Signing in.";
+    const r = await api(isNew ? "signup" : "signin", { name, password:pw });
+    if(!r.ok){ m.textContent = r.message; return; }
+    siMode = "in"; location.hash = backTo;
+  });
+  window.scrollTo(0,0);
+}
+
+function entry(e){
+  const k = KIND[e.kind];
+  const owned = S.owned.includes(e.id);
+  if(e.price && !owned) want = e;
+  const full = e.price && owned ? (BODY[e.id] || (LIVE ? "" : e.body)) : "";
+  if(e.price && owned && !full) api("chapter", { id:e.id }).then(r=>{ if(location.hash.slice(1)===e.id && (r.ok || !S.user)) entry(e); });
+  view.innerHTML = `${topbar(k.hash)}<div class="readtop"><div class="wrap"><div class="inner">
+      <a class="back" href="#${k.hash}">Back to ${e.kind==="guide"?"the ebook":e.kind==="note"?"Do it together":k.label.toLowerCase()+"s"}</a>
+      <span class="where">${e.ch?BOOK.title+", chapter "+e.ch:k.label}${e.n?" "+(+e.n):""}${e.meet?", "+e.meet:""}, ${fmt(e.date)}</span>
+      <h1>${e.title}</h1>
+      <p class="sub">${e.blurb}</p>
+    </div></div></div>
+  <div class="wrap"><article>${
+    !e.price ? e.body
+    : owned
+      ? `<div class="paybox"><div><strong>This chapter is yours.</strong><span>Keep a copy as a text file.</span></div><button class="btn" type="button" id="dl">Download</button><p class="msg" id="dlMsg" role="status"></p></div><div id="guideBody">${full || `<p class="fine">Opening the chapter.</p>`}</div>`
+      : `<div class="locked">${e.preview || e.body}</div>
+         <div class="paybox"><div><strong>Open and download the whole chapter for ${e.price} credits.</strong><span>${!S.user ? "Sign in to collect credits." : "You have "+num(S.credits)+"."+(S.credits>=e.price?"":` Earn more by <a href="#lounge">posting today’s line in the lounge</a>.`)}</span></div>
+         ${S.user ? `<button class="btn" type="button" id="unlock" ${S.credits>=e.price?"":"disabled"}>Use ${e.price} credits</button>` : `<a class="btn" href="#signin">Sign in</a>`}
+         ${S.user && S.credits<e.price && S.loungeDay!==today ? `<form id="quick" novalidate><label for="quickIn">Today’s question: ${question}</label><div><input id="quickIn" type="text" autocomplete="off" maxlength="160" placeholder="One line is enough"><button class="btn line" type="submit">Post for 100 credits</button></div><p class="msg" id="quickMsg" role="status"></p></form>` : ""}</div>`
+  }${e.kind==="issue" ? subBox("Get the next issue by email") : ""}${e.ch && e.ch<BOOK.ids.length ? (n=>`<p class="next"><a href="#${n.id}">Next: chapter ${n.ch}, ${n.title}</a></p>`)(ENTRIES.find(x=>x.ch===e.ch+1)) : ""}</article></div>`;
+  paintMe(); bindSub();
+  const $ = id => document.getElementById(id);
+  const deck = $("deck");
+  if(deck){
+    const step = d => deck.scrollBy({left:d*(deck.firstElementChild.offsetWidth+12),behavior:"smooth"});
+    view.querySelectorAll("[data-deck]").forEach(b=> b.onclick = ()=> step(+b.dataset.deck));
+    deck.addEventListener("keydown", ev=>{ if(ev.key==="ArrowRight"){ev.preventDefault();step(1)} if(ev.key==="ArrowLeft"){ev.preventDefault();step(-1)} });
+  }
+  const copy = async (text, m) => {
+    try{ await navigator.clipboard.writeText(text); m.textContent = "Copied. Paste it into a DM or an email."; }
+    catch(_){ m.textContent = "Copying is blocked here. Select your answers and copy them by hand."; }
+  };
+  if($("quick")) $("quick").addEventListener("submit", ev=>{ ev.preventDefault(); const t = $("quickIn").value.trim();
+    if(!t){ $("quickMsg").textContent = "Write a line first."; return; }
+    api("post", { text:t }).then(r=>{ if(r.ok || !S.user) entry(e); else $("quickMsg").textContent = r.message; }); });
+  if($("unlock")) $("unlock").onclick = async ()=>{ if(S.credits < e.price) return; const r = await api("unlock", { id:e.id }); if(r.ok || !S.user) entry(e); else { $("unlock").disabled = true; $("unlock").insertAdjacentHTML("afterend", `<p class="msg" role="status">${esc(r.message)}</p>`); } };
+  if($("dl")) $("dl").onclick = async ()=>{
+    const m = $("dlMsg");
+    const text = e.title+"\nThe 98, by Epispace, "+fmt(e.date)+"\n\n"+$("guideBody").innerText.trim()+"\n";
+    try{
+      const d = await window.claude?.use?.("downloads");
+      if(!d){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type:"text/plain;charset=utf-8" })); a.download = "the-98-"+e.id+".txt"; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); m.textContent = "Saved to your downloads."; return; }
+      await d.save({filename:"the-98-"+e.id+".txt", data:text});
+      m.textContent = "Saved.";
+    }catch(err){ m.textContent = err && err.code==="declined" ? "Not saved. Press Download to try again." : "Couldn't save the file here. The whole chapter is open below."; }
+  };
+  if(e.kind==="worksheet"){ S.form = S.form || {};
+    view.querySelectorAll("article input[id]").forEach(el=>{ const key = e.id+"/"+el.id, box = el.type==="checkbox";
+      if(key in S.form){ if(box) el.checked = S.form[key]; else el.value = S.form[key]; }
+      el.addEventListener(box?"change":"input", ()=>{ S.form[key] = box ? el.checked : el.value; save(); }); }); }
+  const filled = () => [...view.querySelectorAll("article input[type=text]")].some(i=>i.value.trim());
+  const g = i => ($(i).value||"").trim() || "____";
+  if($("copyBlanks")) $("copyBlanks").onclick = ()=> !filled() ? ($("copyMsg").textContent = "Fill in at least one blank first.") : copy(`The person I want to reach is ${g("b1")}.\nThey often ask me ${g("b2")}.\nAfter watching, I want them to ${g("b3")}.`, $("copyMsg"));
+  if($("copySheet")) $("copySheet").onclick = ()=>{
+    if(!filled()){ $("sheetMsg").textContent = "Fill in at least one box first."; return; }
+    const why = [["w-r1","the scene doesn't exist in real life"],["w-r2","it already happened, or I can't go there"],["w-r3","a face or a place is hard to film"],["w-r4","I can film it on my phone"]].filter(([i])=>$(i).checked).map(x=>x[1]).join("; ") || "____";
+    copy(`MY FIRST VIDEO, IN THREE SHOTS\n1. I do: ${g("w-do")}\n   Why a video: ${g("w-why")}\n   Why not just film it: ${why}\n2. For: ${g("w-who")}\n   After watching: ${g("w-after")}\n   Where they see it: ${g("w-where")}\n3. Shot 1: "${g("w-1t")}" / ${g("w-1s")}\n   Shot 2: "${g("w-2t")}" / ${g("w-2s")}\n   Shot 3: "${g("w-3t")}" / ${g("w-3s")}\n4. What a reader said: ${g("w-skip")}\n5. First: ${g("w-first")}`, $("sheetMsg"));
+  };
+  window.scrollTo(0,0);
+}
+
+let backTo = "#lounge", want = null;
+function route(){
+  const h = location.hash.slice(1) || "home";
+  if(h!=="signin") backTo = (h==="home"||h==="subscribe"||h==="today"||h==="privacy") ? "#lounge" : "#"+h;
+  if(h==="signin") return S.user ? (location.hash="#lounge") : signin();
+  const e = ENTRIES.find(x=>x.id===h);
+  if(e) return entry(e);
+  home(["issues","worksheets","library","notes","lounge","desk","subscribe","privacy"].includes(h) ? h : h==="today" ? "lounge" : "home");
+}
+addEventListener("hashchange", route);
+route();
+/* Ask who is signed in and for the latest lines, then draw again. A person already typing is not interrupted. */
+api("hello").then(()=>{ if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"")) paintMe(); else route(); });
+</script>
+</body>
+</html>
