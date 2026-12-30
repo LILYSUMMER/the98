@@ -6,7 +6,7 @@
 <title>The 98, by Epispace</title>
 <meta name="claude:search" content="Draft home page for an English magazine about AI video for small business owners. A plain white reading site with the latest issue on top and three worries people voice at the meetup, each leading to ebooks, worksheets or doing it together, plus issues and meetup notes. It also has a question of the day, a lounge for one-line posts, a draft sign-in, and credits that open ebooks, all saved on this device only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a plain reading site. White page, black type, one left-aligned column, thin grey rules.
    No decoration: no drawings, no colour blocks, no display tricks. Everything is a list you can scan.
@@ -39,6 +39,27 @@ input[type=text],input[type=email]{background:#fff;border:1px solid #9a9a96;bord
 article.plain h2{font-size:18px;margin:28px 0 8px}
 article.plain ul{padding-left:20px}
 article.plain li{margin:6px 0}
+/* Korean: one typeface for everything, looser lines, smaller headlines, shorter lines */
+html[lang=ko]{--sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:var(--sans)}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere;font-size:16.5px;line-height:1.75;letter-spacing:-.01em}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{letter-spacing:-.025em;line-height:1.38}
+html[lang=ko] .paths .say{font-size:clamp(21px,3vw,28px);line-height:1.5;font-weight:500;letter-spacing:-.025em;max-width:24em}
+html[lang=ko] .hook{font-size:clamp(18px,2.4vw,22px);line-height:1.6;font-weight:500}
+html[lang=ko] .ask h2,html[lang=ko] .band h2,html[lang=ko] .board .q{font-size:clamp(22px,3vw,28px);line-height:1.5;font-weight:500;letter-spacing:-.025em}
+html[lang=ko] .pagehead h1{font-size:clamp(25px,3.6vw,32px)}
+html[lang=ko] .readtop h1{font-size:clamp(26px,4vw,36px);line-height:1.38;letter-spacing:-.03em}
+html[lang=ko] .readtop .sub,html[lang=ko] .lead-issue p{font-size:18px;line-height:1.7}
+html[lang=ko] .prose{font-size:17px;line-height:1.9;max-width:31em}
+html[lang=ko] .prose p{margin-bottom:1.3em}
+html[lang=ko] .prose p.lead{font-size:19px;line-height:1.75}
+html[lang=ko] .prose h2{font-size:20px;margin-top:2em}
+html[lang=ko] .steps small{font-size:16px;line-height:1.75}
+html[lang=ko] .blanks{font-size:clamp(19px,2.6vw,24px);line-height:2}
+html[lang=ko] .rows b{font-size:18px;line-height:1.45}
+html[lang=ko] .rows .rt span{font-size:15.5px;line-height:1.65}
+html[lang=ko] .slide .big{font-size:22px;line-height:1.38}
+html[lang=ko] .intro{max-width:30em}
+.langbtn{font-size:14px;padding:11px 0;margin-left:auto;margin-right:16px;white-space:nowrap}
 .busy button,.busy .btn{opacity:.55;pointer-events:none}
 .draft{font-size:13px;color:var(--dim);background:var(--soft);padding:6px 24px;text-align:center}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;padding:20px 0;flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -321,32 +342,32 @@ const ENTRIES = [
         </div></div>
       </div>
       <p class="fine">The grey text in each box is an example from the paper version. What you type stays on this page. Stuck? Email contact@epispace.kr.</p>` },
-  { id:"note-meetup-7", kind:"note", date:"2026-12-23", title:"Nobody got stuck on the three shots",
+  { id:"note-meetup-7", kind:"note", date:"2026-12-23", title:"The three shots are the easy part",
     quote:"Who is this for?", meet:"Meetup 07",
-    blurb:"People could describe their three shots right away. They stopped one step earlier.",
+    blurb:"The hard part comes one step earlier.",
     plate:["p-pap",""],
     body:`<div class="prose">
-      <p class="lead">I changed the worksheet for this meetup. Three blanks first, then the three shots.</p>
-      <p>People could talk through their three shots right away. Where they stopped was every blank with a person in it. Who is this for? What does that person ask you?</p>
-      <h2>What I told them</h2>
-      <p>The question a customer already asked you is the best video you can make. You don't have to invent a topic. Someone already gave it to you.</p>
-      <h2>Where the computer got in the way</h2>
-      <p>Installing an app, finding the right site, digging for an email. That is where people slowed down, not in the AI part.</p>
-      <p>One small thing landed well: talking into the notes app on a phone instead of typing.</p>
-      <h2>What I changed after</h2>
+      <p class="lead">The worksheet now starts with three blanks. The three shots come after.</p>
+      <p>The three shots come easily. The hard part is every blank with a person in it. Who is this for? What does that person ask you?</p>
+      <h2>Start from a question you were already asked</h2>
+      <p>The question a customer already asked you is the best video you can make. You don't have to invent a topic.</p>
+      <h2>The computer is the slow part, not the AI</h2>
+      <p>Installing an app, finding the right site, digging for an email. These take longer than the AI part.</p>
+      <p>One thing helps: talk into the notes app on your phone instead of typing.</p>
+      <h2>What changed on the paper</h2>
       <p>The three blanks are now the first thing on the page. <a href="#three-blanks">You can fill them in here.</a></p>
     </div>` },
-  { id:"note-meetup-8", kind:"note", date:"2026-12-27", title:"People put a whole day into three shots",
+  { id:"note-meetup-8", kind:"note", date:"2026-12-27", title:"A whole day doesn't fit in three shots",
     quote:"One thing per video.", meet:"Meetup 08",
-    blurb:"What I saw on the worksheets, and the one thing I kept repeating.",
+    blurb:"What three shots on paper tend to look like, and one rule.",
     plate:["p-sky",""],
     body:`<div class="prose">
-      <p class="lead">We sketched three shots on paper again. Most sheets had a whole day in them: opening up, the work, the product, closing time.</p>
-      <p>So I said the same thing over and over. <strong>One thing per video.</strong> Pick one.</p>
+      <p class="lead">Three shots on paper tend to fill up with a whole day: opening up, the work, the product, closing time.</p>
+      <p><strong>One thing per video.</strong> Pick one.</p>
       <h2>You don't have to generate everything</h2>
-      <p>I said this too: a lot of things don't need AI video at all. Film it, and let AI do the editing. That is often the fastest way. I don't think making 100% of a video with AI is where the value is.</p>
+      <p>A lot of things don't need AI video at all. Film it, and let AI do the editing. That is often the fastest way. I don't think making 100% of a video with AI is where the value is.</p>
       <h2>Paying is buying time</h2>
-      <p>Someone asked what paying gets you. My answer was time. I once made a 15-second video with code only, to avoid spending credits. It took me four hours. <a href="#buying-time">More on that here.</a></p>
+      <p>What does paying get you? Time. I once made a 15-second video with code only, to avoid spending credits. It took me four hours. <a href="#buying-time">More on that here.</a></p>
     </div>` },
   {"id":"where-to-start","kind":"guide","date":"2026-12-27","title":"Which tool to start with","blurb":"One place to start for free, and what to know about three others. Checked Dec 27, 2026.","preview":"<div class=\"prose\">\n        <p class=\"lead\">Start with Google Flow. You get 50 credits every day without a subscription. They don't carry over to the next day.</p></div>"},
   {"id":"start-here","kind":"guide","date":"2026-12-27","title":"Start here: the order","blurb":"Four steps. The tool comes third.","preview":"<ol class=\"steps\">\n        <li><div>Who is it for?<small>Write the person you want to show it to in one line.</small></div></li></ol>"},
@@ -376,21 +397,19 @@ const ENTRIES = [
         ["3 of 3","<em>One thing</em> per video.","Not your menu, your story and your hours. Pick one.",""],
         ["Use it","Test <em>5 seconds</em> first.","My most expensive mistake was generating a 16-second clip. Twice.",""],
         ["Skip it","An AI walk-through of your <em>real space.</em>","Walls bend. Rooms change shape. People notice.",""],
-        ["Your turn","Send me your <em>three blanks.</em>","DM them to me. I read every one.",""]
+        ["Your turn","Send me your <em>three blanks.</em>","Email them to me. I’ll write back with feedback.",""]
       ].map((s,i)=>`<div class="slide"><span class="lab">${s[0]}</span><div class="big ${s[3]}">${s[1]}</div><p class="small">${s[2]}</p><div class="foot"><span>The 98</span><span>${i+1}/8</span></div></div>`).join("")}
     </div>
     <div class="deckbtns"><button class="btn line" type="button" data-deck="-1">Previous</button><button class="btn line" type="button" data-deck="1">Next</button></div></div>
     <div class="prose">
-      <p class="lead">I host a small AI video meetup in Vancouver. Most people who come run their own business. They all want to make AI videos.</p>
-      <p>Here's what I keep telling them: a lot of the time, you don't need to.</p>
+      <p class="lead">You keep hearing you should post AI videos. A lot of the time, you don't need to make one.</p>
       <p><strong>1. If it has to be real, film it.</strong> Your space, your product, your work. When AI generates those, something bends a little, and people notice now. Film it on your phone. Let AI do the editing.</p>
-      <p><strong>2. Before you make anything, fill in three blanks.</strong> The person I want to reach is <span class="blank">&nbsp;</span>. They often ask me <span class="blank">&nbsp;</span>. After watching, I want them to <span class="blank">&nbsp;</span>. At my meetups, nobody got stuck on the tool. They got stuck here. <a href="#three-blanks">Fill them in here.</a></p>
-      <p><strong>3. One thing per video.</strong> When people sketched three shots on paper, they put a whole day into them. Pick one.</p>
+      <p><strong>2. Before you make anything, fill in three blanks.</strong> The person I want to reach is <span class="blank">&nbsp;</span>. They often ask me <span class="blank">&nbsp;</span>. After watching, I want them to <span class="blank">&nbsp;</span>. The tool is rarely where people get stuck. This is. <a href="#three-blanks">Fill them in here.</a></p>
+      <p><strong>3. One thing per video.</strong> Three shots on paper tend to fill up with a whole day: opening up, the work, the product, closing time. Pick one.</p>
       <p><span class="tag">Use it</span>If you do generate a clip, make 5 seconds first. I once made a 16-second clip in one go, twice. That was my most expensive mistake.</p>
       <p><span class="tag">Skip it</span>An AI walk-through of your real space. If a wall bends, the whole thing looks fake.</p>
-      <p><span class="tag">What it cost me</span>I made a 17-second video for a real business. About 70% of what I spent went to takes I threw away. <a href="#cost">Here is the count.</a></p>
-      <p>Send me your three blanks. I read every one.</p>
-      <p>Lily</p>
+      <p><span class="tag">What it cost me</span>I made a 17-second video. About 70% of what I spent went to takes I threw away. <a href="#cost">Here is the count.</a></p>
+      <p>Send your three blanks to contact@epispace.kr. I’ll read them and write back with feedback.</p>
     </div>` },
   { id:"three-blanks", kind:"worksheet", date:"2026-12-28", title:"The three blanks",
     blurb:"Fill these in before you open any AI tool. It takes two minutes.",
@@ -403,12 +422,12 @@ const ENTRIES = [
       <div class="acts"><button class="btn" type="button" id="copyBlanks">Copy my three blanks</button><span class="msg" id="copyMsg" role="status"></span></div></div>
       <div class="prose">
         <h2>Why these three</h2>
-        <p>At two meetups in a row, nobody got stuck on the three shots. They got stuck on the blank with a person in it. So this comes before any tool.</p>
+        <p>The three shots are the easy part. The blank with a person in it is where most people stop. So this comes before any tool.</p>
         <p>The second blank is the useful one. A question a customer already asked you is a video topic you don't have to invent.</p>
         <p>When all three are filled, go to <a href="#three-shots">the three-shot worksheet</a>.</p>
       </div>` },
   {"id":"five-seconds","kind":"guide","date":"2026-12-28","title":"The 5-second test","blurb":"What to do before you pay for a full clip.","preview":"<ol class=\"steps\">\n        <li><div>Make 5 seconds first.<small>Not the whole clip. Three to five seconds is enough.</small></div></li></ol>"},
-  {"id":"buying-time","kind":"guide","date":"2026-12-28","title":"Paying for AI is buying time","blurb":"What you get when you pay, and where to spend it.","preview":"<div class=\"prose\">\n      <p class=\"lead\">People at my meetup ask the same two things. If I pay, how much more can I do? And where should I pay?</p>\n      <h2>What you are paying for</h2></div>"},
+  {"id":"buying-time","kind":"guide","date":"2026-12-28","title":"Paying for AI is buying time","blurb":"What you get when you pay, and where to spend it.","preview":"<div class=\"prose\">\n      <p class=\"lead\">Two questions come up before paying. If I pay, how much more can I do? And where should I pay?</p>\n      <h2>What you are paying for</h2></div>"},
 ];
 ENTRIES.sort((a,b)=> a.date.localeCompare(b.date));
 ENTRIES.forEach(e=>{ if(e.kind==="guide") e.price = 200; });   /* credits to unlock and download a library guide */
@@ -418,11 +437,277 @@ ENTRIES.forEach(e=>{ const i = BOOK.ids.indexOf(e.id); if(i>=0) e.ch = i+1; });
 const KIND = {
   issue:{label:"Issue", hash:"issues"}, worksheet:{label:"Worksheet", hash:"worksheets"},
   guide:{label:"Library", hash:"library"}, note:{label:"Meetup note", hash:"notes"} };
-/* One of Lily's eight questions per day. */
-const QUESTIONS = ["What do you do? One line.","Why do you want to make a video?","Who is the one person you want to show it to?","What should they do after watching?","Where will they see it?","How do you explain what you do right now?","Why can't you just film it on your phone?","Whose videos do you keep watching?"];
+/* One thing to think about per day, from questions Lily asked at the meetups. */
+const QUESTIONS = ["Have you ever held back because you didn't want to waste credits?", "What have you done the longest? If you made a video about it, what would you show?", "If you could keep only one shot, which one would it be?", "What is the video you're making now for?", "Who should watch it, and what do you want them to do after?", "Which part of making a video eats most of your time? Ideas, footage, editing, or getting the feel right?", "What is bothering you most about your video right now?", "Where does your video look most like AI?", "Who it's for, what they ask, what they do after. Which blank do you get stuck on longest?", "How would you say who you are in one phrase?", "What shows up first in your first three seconds?", "How did you decide how long your video should be?", "Is there a reason you can't just film it on your phone?", "Name one video you liked lately. Why was it good?"];
 
 /* ============ SAVED ON THIS DEVICE ONLY (draft). Sign-in, credits, lounge lines, answers. ============ */
-const API_URL = "https://script.google.com/macros/s/AKfycbxVZNv8jB6V-SUv63Q2XSHcrMv-acr-8V_eZ3ebIfof8oyw6f3tGGLXhyt3pVQy8P06/exec";   /* Empty: draft, everything stays on this device. On the real site this is the address of the Google Sheet program. */
+/*KO-START*/
+const KO_PREVIEW = {"cost":"<div class=\"ledger\">\n        <div class=\"sqgrid\" role=\"img\" aria-label=\"네모 26칸, 한 칸이 1,000크레딧. 7.6칸쯤 채워져 있어요.\"><i class=\"sq \" style=\"animation-delay:0.50s\"></i><i class=\"sq \" style=\"animation-delay:0.55s\"></i><i class=\"sq \" style=\"animation-delay:0.60s\"></i><i class=\"sq \" style=\"animation-delay:0.65s\"></i><i class=\"sq \" style=\"animation-delay:0.70s\"></i><i class=\"sq \" style=\"animation-delay:0.75s\"></i><i class=\"sq \" style=\"animation-delay:0.80s\"></i><i class=\"sq part\" style=\"animation-delay:0.85s\"></i><i class=\"sq gone\" style=\"animation-delay:0.90s\"></i><i class=\"sq gone\" style=\"animation-delay:0.95s\"></i><i class=\"sq gone\" style=\"animation-delay:1.00s\"></i><i class=\"sq gone\" style=\"animation-delay:1.05s\"></i><i class=\"sq gone\" style=\"animation-delay:1.10s\"></i><i class=\"sq gone\" style=\"animation-delay:1.15s\"></i><i class=\"sq gone\" style=\"animation-delay:1.20s\"></i><i class=\"sq gone\" style=\"animation-delay:1.25s\"></i><i class=\"sq gone\" style=\"animation-delay:1.30s\"></i><i class=\"sq gone\" style=\"animation-delay:1.35s\"></i><i class=\"sq gone\" style=\"animation-delay:1.40s\"></i><i class=\"sq gone\" style=\"animation-delay:1.45s\"></i><i class=\"sq gone\" style=\"animation-delay:1.50s\"></i><i class=\"sq gone\" style=\"animation-delay:1.55s\"></i><i class=\"sq gone\" style=\"animation-delay:1.60s\"></i><i class=\"sq gone\" style=\"animation-delay:1.65s\"></i><i class=\"sq gone\" style=\"animation-delay:1.70s\"></i><i class=\"sq gone\" style=\"animation-delay:1.75s\"></i></div>\n        <p class=\"fine\" style=\"margin-top:12px\">한 칸이 1,000크레딧이에요. 채워진 칸은 최종 영상에 들어간 것이고, 빈 칸은 버린 거예요.</p>\n      </div>\n      <table class=\"t num\">\n        <tr><td>쓴 크레딧</td><td>약 25,900</td></tr>\n        <tr><td>최종 17초에 들어간 크레딧</td><td>약 7,600</td></tr>\n        <tr><td>버린 것</td><td>약 70%</td></tr>\n      </table>\n      <div class=\"prose\">\n        <h2>70%는 어디로 갔나</h2></div>","camera-words":"<table class=\"t\">\n        <tr><th>이렇게 쓰면</th><th>이렇게 나와요</th></tr>\n        <tr><td>wide shot</td><td>장소가 보일 만큼 멀리서 전체를 찍어요.</td></tr>\n        <tr><td>close-up</td><td>얼굴이나 물건을 가까이 찍어요.</td></tr>\n        <tr><td>static shot</td><td>카메라가 가만히 있어요.</td></tr>\n        <tr><td>dolly in / push in</td><td>카메라가 대상 쪽으로 천천히 다가가요.</td></tr>\n      </table>\n      <div class=\"prose\">\n        <h2>이렇게 써요</h2></div>","where-to-start":"<div class=\"prose\">\n        <p class=\"lead\">Google Flow로 시작하세요. 구독하지 않아도 매일 50크레딧을 줘요. 다음 날로 넘어가지는 않아요.</p></div>","start-here":"<ol class=\"steps\">\n        <li><div>누구에게 보여 줄 건가요?<small>보여 주고 싶은 사람을 한 줄로 적어요.</small></div></li>\n        <li><div>이미지를 먼저 만들어요.<small>첫 장면을 종이에 그리고, 사진을 찍어서 올려요. 졸라맨이어도 돼요.</small></div></li>\n        <li><div>짧은 영상으로 바꿔요.<small>4초에서 8초 움직임이면 돼요. 30초를 한 번에 만들지 마세요.</small></div></li></ol>","five-seconds":"<ol class=\"steps\">\n        <li><div>5초만 먼저 만들어요.<small>전체 말고요. 3초에서 5초면 충분해요.</small></div></li>\n        <li><div>어디로 가는지 봐요.<small>원하던 방향인가요? 아니라면 16초가 아니라 5초어치 크레딧만 잃은 거예요.</small></div></li>\n        <li><div>그다음에 나머지를 만들어요.<small>짧은 클립을 하나씩 이어 가요.</small></div></li></ol>","buying-time":"<div class=\"prose\">\n      <p class=\"lead\">돈을 내기 전에 궁금한 건 보통 두 가지예요. 돈을 내면 얼마나 더 할 수 있어요? 그리고 어디에 내야 해요?</p>\n      <h2>무엇에 돈을 내는 건가</h2>\n      <p>시간이에요. 크레딧을 안 쓰려고 코드로만 15초 영상을 만든 적이 있어요. 네 시간이 걸렸어요. 유료 툴이었으면 몇 분이면 됐을 거예요.</p></div>"};
+const KO = {
+  book: "첫 AI 영상을 만들기 전에",
+  questions: ["크레딧이 아까워서 망설인 적 있어요?", "제일 오래 해 온 일은 뭐예요? 그걸로 영상을 만든다면 뭘 보여 주고 싶으세요?", "딱 한 컷만 남긴다면 뭘 남기실 거예요?", "지금 만드는 영상의 목적이 뭐예요?", "누가 보고 어떻게 했으면 해서 만들어요?", "영상 만들 때 제일 시간이 많이 드는 부분은 어디예요? 아이디어, 소스, 편집, 느낌 살리기 중에서요.", "지금 영상에서 제일 고민되는 게 뭐예요?", "내 영상에서 AI 티가 제일 나는 곳은 어디예요?", "누구에게, 그 사람이 궁금한 것, 보고 나서. 세 빈칸 중 어디서 제일 오래 멈추세요?", "나를 한마디로 하면 뭐예요?", "첫 3초에 뭐가 먼저 보여요?", "영상 길이는 어떻게 정했어요?", "폰으로 그냥 찍으면 안 되는 이유가 있어요?", "최근에 본 영상 중 좋았던 것 하나만요. 왜 좋았어요?"],
+  entries: {
+    "cost": { title: "17초짜리 AI 영상에 든 크레딧", blurb: "실제 작업 하나에서 센 크레딧이에요. 70%쯤은 버린 클립에 들어갔어요." },
+    "camera-words": { title: "카메라 용어 네 개, 그리고 문장 쓰는 법", blurb: "영화 공부는 필요 없어요. 네 단어면 첫 영상은 거의 다 돼요." },
+    "where-to-start": { title: "어느 툴로 시작할까", blurb: "무료로 시작할 곳 하나, 그리고 다른 세 곳에 대해 알아 둘 것. 2026년 12월 27일 확인." },
+    "start-here": { title: "여기서 시작해요: 순서", blurb: "네 단계예요. 툴은 세 번째에 나와요." },
+    "five-seconds": { title: "5초 테스트", blurb: "긴 클립에 돈을 쓰기 전에 할 일." },
+    "buying-time": { title: "AI에 돈을 내는 건 시간을 사는 거예요", blurb: "돈을 내면 뭐가 달라지는지, 어디에 쓸지." },
+    "three-shots": { title: "내 첫 영상, 3컷으로 적어 보기", blurb: "모임에서 같이 채우는 종이예요. 왜, 누구에게, 3컷, 그리고 날짜.",
+      body: `<div class="sheet">
+        <div class="step"><div class="n">1</div><div>
+          <h2>왜 만드나요?</h2><p class="why">만들기 전에 먼저 생각해요. 이유가 있어야 계속하게 돼요.</p>
+          ${field("w-do","무슨 일을 하세요?","그림책을 쓰고 그려요")}
+          ${field("w-why","왜 영상을 만들고 싶으세요?","책 속 곰이 움직이는 걸 보여 주고 싶어요")}
+          <label>폰으로 그냥 찍으면 안 되나요?</label>
+          <div class="opts">
+            <label><input type="checkbox" id="w-r1"> 현실에 없는 장면이에요</label>
+            <label><input type="checkbox" id="w-r2"> 이미 지나간 일이거나, 갈 수 없는 곳이에요</label>
+            <label><input type="checkbox" id="w-r3"> 얼굴이나 장소를 찍기 어려워요</label>
+            <label><input type="checkbox" id="w-r4"> 폰으로 찍을 수 있어요 (그러면 찍는 게 더 빨라요)</label>
+          </div>
+        </div></div>
+        <div class="step"><div class="n">2</div><div>
+          <h2>누구에게 보여 줄 건가요?</h2><p class="why">얼굴이 떠오르는 한 사람을 골라요. 딱 한 사람이요.</p>
+          ${field("w-who","이걸 보여 주고 싶은 한 사람","잠자리 책을 고르는 엄마")}
+          ${field("w-after","보고 나서 했으면 하는 한 가지","첫 장을 읽어 보기")}
+          ${field("w-where","어디서 보게 되나요?","인스타그램, 채팅방 링크, 유튜브, 우리 가게")}
+        </div></div>
+        <div class="step"><div class="n">3</div><div>
+          <h2>3컷으로 나눠요</h2><p class="why">다 합쳐서 8초쯤이에요. 졸라맨이어도 돼요.</p>
+          <div class="three">
+            <div><b>1컷</b><p>그 사람이 궁금해하는 것으로 시작해요.</p>${field("w-1t","화면에 넣을 자막","우리 애가 끝까지 들을까?")}${field("w-1s","보이는 장면","이불 속에서 말똥말똥한 아이")}</div>
+            <div><b>2컷</b><p>내 답을 장면으로 보여 줘요.</p>${field("w-2t","화면에 넣을 자막","곰이 하품하면 아이도 하품해요")}${field("w-2s","보이는 장면","책 속 곰이 크게 하품해요")}</div>
+            <div><b>3컷</b><p>다음에 뭘 하면 되는지 알려 줘요.</p>${field("w-3t","화면에 넣을 자막","첫 장을 읽어 보세요")}${field("w-3s","보이는 장면","잠든 아이 옆에 덮인 책")}</div>
+          </div>
+        </div></div>
+        <div class="step"><div class="n">4</div><div>
+          <h2>옆 사람에게 건네요</h2><p class="why">2번에 적은 그 사람이 되어서 1컷부터 읽어 달라고 하세요. 끝까지 볼까요? 넘긴다면 몇 컷에서, 왜인지 한 줄로요.</p>
+          ${field("w-skip","들은 말","2컷에서 넘겼어요. 곰이 왜 중요한지 모르겠대요.")}
+        </div></div>
+        <div class="step"><div class="n">5</div><div>
+          <h2>한 컷만 먼저 만들어요</h2><p class="why">한 컷이면 시작한 거예요.</p>
+          ${field("w-first","어느 컷을, 언제까지?","1컷, 금요일까지")}
+          <div class="acts"><button class="btn" type="button" id="copySheet">내 워크시트 복사</button><span class="msg" id="sheetMsg" role="status"></span></div>
+        </div></div>
+      </div>
+      <p class="fine">칸 안의 회색 글씨는 종이에 있던 예시예요. 적은 내용은 이 페이지에만 남아요. 막히면 contact@epispace.kr 로 메일 주세요.</p>` },
+    "note-meetup-7": { title: "3컷은 쉬운 쪽이에요", quote: "누구에게 보여 줄 건가요?", meet: "7회 모임", blurb: "어려운 곳은 그보다 한 칸 앞이에요.",
+      body: `<div class="prose">
+      <p class="lead">종이를 바꿨어요. 빈칸 세 개가 먼저고, 3컷은 그다음이에요.</p>
+      <p>3컷은 금방 나와요. 어려운 건 사람이 들어가는 칸이에요. 누구에게 보여 줄 건지, 그 사람이 나한테 뭘 묻는지요.</p>
+      <h2>이미 받은 질문에서 시작해요</h2>
+      <p>손님이 이미 물어본 질문이 제일 좋은 영상 주제예요. 새로 지어낼 필요가 없어요.</p>
+      <h2>AI보다 컴퓨터가 오래 걸려요</h2>
+      <p>앱 깔기, 맞는 사이트 찾기, 메일함 뒤지기. AI보다 여기서 시간이 더 걸려요.</p>
+      <p>이럴 땐 타자 대신 폰 메모 앱에 말로 적으면 편해요.</p>
+      <h2>종이에서 바뀐 것</h2>
+      <p>빈칸 세 개를 종이 맨 위로 올렸어요. <a href="#three-blanks">여기서 채워 볼 수 있어요.</a></p>
+    </div>` },
+    "note-meetup-8": { title: "3컷에 하루를 다 넣을 수는 없어요", quote: "한 번에 하나만.", meet: "8회 모임", blurb: "3컷을 적으면 흔히 생기는 일, 그리고 규칙 하나.",
+      body: `<div class="prose">
+      <p class="lead">종이에 3컷을 적다 보면 하루가 통째로 들어가기 쉬워요. 문 열고, 일하고, 물건 보여 주고, 문 닫는 것까지요.</p>
+      <p><strong>한 번에 하나만.</strong> 하나만 골라요.</p>
+      <h2>전부 AI로 만들 필요는 없어요</h2>
+      <p>찍으면 되는 건 찍고, 편집만 AI한테 맡겨도 돼요. 그게 제일 빠를 때가 많아요. 저는 영상을 100% AI로 만드는 것 자체에 가치가 있다고는 생각하지 않아요.</p>
+      <h2>돈을 내는 건 시간을 사는 거예요</h2>
+      <p>돈을 내면 뭐가 좋을까요. 저는 시간을 사는 거라고 생각해요. 15초짜리 영상을 코드로만 만들어 봤는데 4시간 걸렸거든요. <a href="#buying-time">자세한 건 여기 있어요.</a></p>
+    </div>` },
+    "eight-questions": { title: "첫 영상 전에 묻는 여덟 가지", blurb: "모임에 오기 전에 보내 드리는 질문이에요. 순서는 상관없어요.",
+      body: `<ol class="qs">
+        <li>무슨 일을 하세요?</li>
+        <li>왜 영상을 만들고 싶으세요?</li>
+        <li>누구에게 보여 줄 건가요?</li>
+        <li>보고 나서 뭘 했으면 좋겠어요?</li>
+        <li>어디서 보게 되나요?</li>
+        <li>지금은 하는 일을 어떻게 설명하세요?</li>
+        <li>폰으로 그냥 찍으면 안 되는 이유가 뭔가요?</li>
+        <li>누구 영상을 계속 보게 되나요?</li>
+      </ol>
+      <p class="fine">이 중 하나가 매일 오늘의 질문으로 나와요.</p>` },
+    "issue-01": { title: "굳이 AI로 안 만들어도 돼요.", blurb: "AI 영상 해야 한다는 말, 계속 듣고 계신 사장님께.",
+      body: `<div><div class="deck" id="deck" tabindex="0" aria-label="1호 캐러셀">
+      ${[
+        ["98%를 위한 AI 영상, 1호","굳이 AI로 안 만들어도 돼요.","AI 영상 해야 한다는 말, 계속 듣고 계신 사장님께.",""],
+        ["제가 쓴 돈","70%","크레딧의 이만큼을 버리는 컷에 썼어요.","num"],
+        ["첫 번째","진짜여야 하는 건 찍어요.","음식, 가게, 내 얼굴. 폰으로 찍고 편집할 때 AI 도움을 받아요.",""],
+        ["두 번째","툴 열기 전에 빈칸 세 개부터.","내가 부르고 싶은 사람은 ____. 그 사람은 나에게 ____ 라고 자주 묻는다. 보고 나서 ____ 하면 좋겠다.",""],
+        ["세 번째","한 번에 하나만.","메뉴, 사연, 영업시간을 한 영상에 다 넣지 않아요.",""],
+        ["해 볼 것","5초짜리부터 뽑아 봐요.","저는 16초짜리를 한 번에 뽑았다가 통째로 버렸어요. 두 번이나요.",""],
+        ["이건 말려요","실제 공간을 AI로 한 바퀴 도는 영상.","벽이 휘고 방 모양이 바뀌어요. 보는 사람이 알아채요.",""],
+        ["이제 사장님 차례","빈칸 세 개, 보내 주세요.","메일로 보내 주시면 읽고 피드백 드릴게요.",""]
+      ].map((s,i)=>`<div class="slide"><span class="lab">${s[0]}</span><div class="big ${s[3]}">${s[1]}</div><p class="small">${s[2]}</p><div class="foot"><span>The 98</span><span>${i+1}/8</span></div></div>`).join("")}
+    </div>
+    <div class="deckbtns"><button class="btn line" type="button" data-deck="-1">이전</button><button class="btn line" type="button" data-deck="1">다음</button></div></div>
+    <div class="prose">
+      <p class="lead">"AI 영상 해야 하는데" 하는 말, 요즘 많이 들으시죠. 근데 굳이 AI로 안 만들어도 되는 경우가 많아요. 그냥 찍는 게 더 빠를 때도 많고요.</p>
+      <p><strong>1. 진짜여야 하는 건 찍어요.</strong> 음식, 가게, 내 얼굴 같은 거요. AI로 뽑으면 어딘가 조금씩 어색한데, 요즘은 보는 사람이 바로 알아채더라고요. 폰으로 찍고, 편집할 때 AI 도움을 받는 쪽이 훨씬 빨라요.</p>
+      <p><strong>2. 툴 열기 전에 빈칸 세 개부터.</strong> 내가 부르고 싶은 사람은 <span class="blank">&nbsp;</span> 입니다. 그 사람은 나에게 <span class="blank">&nbsp;</span> 라고 자주 묻습니다. 내 영상을 본 그 사람이 <span class="blank">&nbsp;</span> 하면 좋겠습니다. 보통 툴보다 이 빈칸에서 더 오래 멈춰요. <a href="#three-blanks">여기서 채워 볼 수 있어요.</a></p>
+      <p><strong>3. 한 번에 하나만.</strong> 종이에 3컷을 적다 보면 가게 여는 것부터 닫는 것까지 하루를 다 넣게 돼요. 그중에 하나만 골라요.</p>
+      <p><span class="tag">해 볼 것</span>그래도 AI로 뽑을 거면 5초짜리부터 해 보세요. 저는 16초짜리를 한 번에 뽑았다가 통째로 버렸어요. 그것도 두 번이나요.</p>
+      <p><span class="tag">이건 말려요</span>실제 공간을 AI로 한 바퀴 도는 영상이요. 벽이 하나만 휘어도 전부 가짜처럼 보여요.</p>
+      <p><span class="tag">제가 쓴 돈</span>17초 영상을 만들면서 크레딧의 70%쯤을 버리는 컷에 썼어요. <a href="#cost">세어 본 건 여기 있어요.</a></p>
+      <p>빈칸 세 개를 채우셨으면 contact@epispace.kr 로 보내 주세요. 읽고 피드백 드릴게요.</p>
+      <p>여러분은 어느 칸에서 제일 오래 멈추세요?</p>
+    </div>` },
+    "three-blanks": { title: "빈칸 세 개", blurb: "AI 툴을 열기 전에 채워 보세요. 2분이면 돼요.",
+      body: `<div class="blanksbox"><div class="blanks">
+        내가 부르고 싶은 사람은 <input id="b1" type="text" autocomplete="off" placeholder="누구?" aria-label="내가 부르고 싶은 사람"> 입니다.
+        그 사람은 나에게 <input id="b2" type="text" autocomplete="off" placeholder="무엇?" aria-label="그 사람이 자주 묻는 것"> 라고 자주 묻습니다.
+        내 영상을 본 그 사람이 <input id="b3" type="text" autocomplete="off" placeholder="뭘 했으면?" aria-label="보고 나서 했으면 하는 것"> 하면 좋겠습니다.
+      </div>
+      <div class="acts"><button class="btn" type="button" id="copyBlanks">내 빈칸 세 개 복사</button><span class="msg" id="copyMsg" role="status"></span></div></div>
+      <div class="prose">
+        <h2>왜 이 세 개냐면요</h2>
+        <p>3컷은 쉬운 쪽이에요. 보통은 사람이 들어가는 칸에서 멈춰요. 그래서 툴보다 이게 먼저예요.</p>
+        <p>제일 쓸모 있는 건 두 번째 칸이에요. 손님이 이미 물어본 건 따로 지어낼 필요가 없는 영상 주제거든요.</p>
+        <p>다 채웠으면 <a href="#three-shots">3컷 워크시트</a>로 넘어가 보세요.</p>
+      </div>` }
+  },
+  ui: {
+    "Lounge": "라운지", "Ebooks": "전자책", "Worksheets": "워크시트", "Issues": "매거진", "Together": "함께", "Email": "이메일", "Sign in": "로그인", "My desk": "내 책상",
+    "@Pages": "페이지", "by Epispace": "by Epispace",
+    "Draft. Only you can see this. Nothing here is public or connected.": "시안이에요. 나만 볼 수 있고, 아직 공개되거나 연결된 건 없어요.",
+    "The 98, by Epispace. AI video, for the 98%.": "The 98, by Epispace. 98%를 위한 AI 영상.",
+    "Written by Lily in Vancouver.": "밴쿠버에서 릴리가 써요.",
+    "How your details are used": "내 정보는 이렇게 쓰여요",
+    "AI video, picked and sorted. Written by Lily in Vancouver.": "AI 영상 이야기를 골라서 정리해요. 밴쿠버에서 릴리가 써요.",
+    "Three things people say most when they start making AI video.": "AI 영상을 시작할 때 제일 많이 나오는 말 세 가지예요.",
+    "“I don’t know where to start. Which tool? I don’t even know the words.”": "“어디서부터 시작해야 할지 막막해요. 어떤 툴로 시작하지? 용어도 모르겠어요.”",
+    "“It never comes out the way I want. So I start, stop, start, stop.”": "“원하는 대로 안 나와요. 그래서 하다 말고, 하다 말고 해요.”",
+    "“Am I even doing this right? I make these alone and there’s nobody to ask.”": "“내가 잘하고 있는 건가? 혼자 만드니까 물어볼 데가 없어요.”",
+    "“Credits get thrown away, so it’s hard to even try.”": "“크레딧이 버려지니까 도전하기가 어려워요.”",
+    "Just starting? The ebook covers what to do first, which tool to open, and what it costs.": "이제 시작이세요? 뭘 먼저 할지, 어떤 툴을 열지, 돈은 얼마나 드는지. 여기서부터 시작해 볼까요?",
+    "Making one and it isn’t working? Fill in a worksheet before you generate again.": "만들고 있는데 잘 안 되나요? 다시 뽑기 전에 워크시트부터 채워 보세요.",
+    "Can’t keep going alone? Do it with us, one line a day.": "혼자 하려니 자꾸 멈추나요? 하루 한 줄씩 같이 해요.",
+    "Open the ebook": "전자책 열기", "Open the worksheets": "워크시트 열기", "Do it together": "함께 하기",
+    "Answer in the lounge": "라운지에서 답하기", "Latest issue": "최신 호",
+    "Get an email when a new issue is out": "새 호가 나오면 메일로 알려 드려요", "Get the next issue by email": "다음 호를 메일로 받아 보세요",
+    "Each issue has one thing to try, one thing to skip, and what it really cost.": "한 호에 해 볼 것 하나, 안 해도 되는 것 하나, 실제로 든 비용을 담아요.",
+    "Sign me up": "받을게요", "@Email address": "이메일 주소", "@you@yourshop.com": "you@yourshop.com",
+    "Your email is only used to tell you a new issue is out.": "이메일은 새 호가 나왔다고 알릴 때만 써요.",
+    "This is a draft. Sign-ups are not connected yet, so nothing was saved or sent.": "시안이에요. 아직 연결되지 않아서 저장되거나 보내진 건 없어요.",
+    "That doesn’t look like an email address. Check it and try again.": "이메일 주소가 아닌 것 같아요. 확인하고 다시 해 보세요.",
+    "That doesn't look like an email address. Check it and try again.": "이메일 주소가 아닌 것 같아요. 확인하고 다시 해 보세요.",
+    "You’re on the list. You’ll get an email when the next issue is out.": "받았어요. 다음 호가 나오면 메일로 알려 드릴게요.",
+    "One idea per issue. What to use, what to skip, what it cost.": "한 호에 이야기 하나. 해 볼 것, 안 해도 되는 것, 실제로 든 비용.",
+    "Issue 2 is being written.": "2호를 쓰고 있어요.", "Date not set": "날짜 미정",
+    "For when you are making one and it isn’t working. These are the papers we fill in at my meetup. Type into them here, then copy your answers. Free.": "만들고 있는데 잘 안 될 때 보세요. 모임에서 같이 채우는 종이들이에요. 여기에 적고, 적은 답을 복사해 가세요. 무료예요.",
+    "For when you are just starting. One ebook so far.": "이제 시작할 때 보세요. 지금은 전자책이 한 권 있어요.",
+    "Before your first AI video": "첫 AI 영상을 만들기 전에", "Six short chapters": "짧은 여섯 장",
+    "What to do first, which tool to open, the few words you need, and what it costs. Read them in order or pick the one you need. Each chapter opens and downloads for 200 credits.": "뭘 먼저 할지, 어떤 툴을 열지, 꼭 필요한 용어 몇 개, 그리고 얼마가 드는지. 순서대로 읽어도 되고 필요한 장만 골라도 돼요. 한 장은 200크레딧으로 열고 내려받아요.",
+    "Opened": "열었음", "Yours": "내 것",
+    "For when you can’t keep going alone. I host a small AI video meetup in Vancouver. We fill in one sheet of paper and decide on one shot to make first.": "혼자서는 계속하기 어려울 때 보세요. 밴쿠버에서 작은 AI 영상 모임을 열고 있어요. 종이 한 장을 채우고, 먼저 만들 한 컷을 정해요.",
+    "Every day, in the lounge": "매일, 라운지에서", "One question a day. Answer in one line, read what others wrote, collect a stamp.": "하루에 질문 하나. 한 줄로 답하고, 다른 사람 글을 읽고, 도장을 받아요.",
+    "On Zoom": "줌에서", "The first Zoom meetup will be on a Sunday. The date and time will be posted here and in the lounge.": "첫 줌 모임은 일요일에 해요. 날짜와 시간은 여기와 라운지에 올릴게요.",
+    "Open": "열기", "Notes from past meetups": "지난 모임 기록",
+    "Answer today’s question in one line. Every day you post gets a stamp.": "오늘의 질문에 한 줄로 답해 보세요. 글을 남긴 날마다 도장이 찍혀요.",
+    "From Lily": "릴리가 알려요", "The first Zoom meetup will be on a Sunday. The date and time are not set yet.": "첫 줌 모임은 일요일에 해요. 날짜와 시간은 아직 안 정했어요.",
+    "@Your stamps for the last seven days": "지난 7일의 도장", "today": "오늘",
+    "Sign in to collect stamps.": "로그인하면 도장을 모을 수 있어요.",
+    "Sign in to post a line. You get 100 credits for it.": "로그인하면 한 줄 남길 수 있어요. 남기면 100크레딧을 받아요.",
+    "Sign in to use your desk. You get 100 credits for it.": "로그인하면 내 책상이 생겨요. 하루 한 번 100크레딧도 받아요.",
+    "Sign in to collect credits.": "로그인하면 크레딧을 모을 수 있어요.",
+    "@One line is enough": "한 줄이면 돼요", "@Your line": "내 한 줄", "Post": "남기기", "Post for 100 credits": "남기고 100크레딧 받기",
+    "Recent lines": "최근 글", "No lines yet.": "아직 글이 없어요.", "Like": "좋아요", "Liked": "좋아요 누름", "Reply": "답글", "@Write a reply": "답글 쓰기",
+    "Write a line first.": "먼저 한 줄 적어 주세요.", "Write a reply first.": "먼저 답글을 적어 주세요.", "Posting.": "남기는 중이에요.",
+    "Posted and stamped. +100 credits.": "남겼어요. 도장도 찍혔어요. +100크레딧.",
+    "Posted and stamped. You already got today’s credits for this.": "남겼어요. 도장도 찍혔어요. 오늘 크레딧은 이미 받았어요.",
+    "Your credits, stamps, opened ebooks and lines are kept here.": "크레딧, 도장, 연 전자책, 남긴 글이 여기 모여요.",
+    "Your credits, stamps, opened ebooks and lines.": "크레딧, 도장, 연 전자책, 남긴 글.",
+    "Credits": "크레딧", "Sign in, once a day": "로그인, 하루 한 번", "Post today’s line in the lounge": "라운지에 오늘의 한 줄 남기기", "Open and download an ebook chapter": "전자책 한 장 열고 내려받기",
+    "done today": "오늘 받음", "Signed in today. +100 credits.": "오늘 로그인했어요. +100크레딧.",
+    "Chapters you opened": "내가 연 장", "None yet.": "아직 없어요.", "Go to the ebook.": "전자책으로 가기.", "Your lines": "내가 남긴 글", "Sign out": "로그아웃",
+    "In this draft, your sign-in, credits and lines are saved on this device only. Nobody else sees them yet.": "시안에서는 로그인, 크레딧, 글이 이 기기에만 저장돼요. 아직 다른 사람은 볼 수 없어요.",
+    "@Up to 20 characters": "20자까지", "@At least 8 characters": "8자 이상",
+    "Pick a nickname first.": "닉네임부터 정해 주세요.",
+    "That nickname is taken. Pick another, or sign in.": "이미 있는 닉네임이에요. 다른 걸 고르거나 로그인해 주세요.",
+    "Sign in first.": "먼저 로그인해 주세요.", "That line is gone.": "그 글은 없어졌어요.", "This line has enough replies.": "이 글은 답글이 꽉 찼어요.",
+    "That's enough lines for today. Come back tomorrow.": "오늘은 충분히 남겼어요. 내일 다시 와 주세요.", "That's enough for today. Come back tomorrow.": "오늘은 충분히 남겼어요. 내일 다시 와 주세요.",
+    "This chapter is not open yet.": "아직 열지 않은 장이에요.", "That chapter doesn't exist.": "없는 장이에요.",
+    "Something went wrong. Try again.": "문제가 생겼어요. 다시 해 보세요.", "The site is busy. Try again in a moment.": "지금 사람이 많아요. 잠시 뒤에 다시 해 보세요.",
+    "Couldn’t reach the site. Check your connection and try again.": "사이트에 연결이 안 돼요. 인터넷을 확인하고 다시 해 보세요.",
+    "Back to Do it together": "함께 하기로 돌아가기", "Back to issues": "매거진으로 돌아가기", "Back to the ebook": "전자책으로 돌아가기", "Back to worksheets": "워크시트로 돌아가기",
+    "This chapter is yours.": "이 장은 내 거예요.", "Keep a copy as a text file.": "텍스트 파일로 한 부 받아 두세요.", "Download": "내려받기",
+    "Opening the chapter.": "장을 여는 중이에요.", "Saved to your downloads.": "다운로드 폴더에 저장했어요.", "Saved.": "저장했어요.",
+    "Not saved. Press Download to try again.": "저장하지 않았어요. 내려받기를 다시 눌러 보세요.", "Couldn't save the file here. The whole chapter is open below.": "여기서는 파일을 저장할 수 없어요. 장 전체가 아래에 열려 있어요.",
+    "posting today’s line in the lounge": "라운지에 오늘의 한 줄을 남겨 보세요",
+    "Fill in at least one blank first.": "먼저 빈칸을 하나라도 채워 주세요.", "Fill in at least one box first.": "먼저 칸을 하나라도 채워 주세요.",
+    "Copied. Paste it into a DM or an email.": "복사했어요. 메모나 메일에 붙여 넣으세요.", "Copying is blocked here. Select your answers and copy them by hand.": "여기서는 복사가 막혀 있어요. 답을 직접 선택해서 복사해 주세요.",
+    "Short version: I keep as little as I can, and I don’t pass it on.": "짧게 말하면, 되도록 적게 보관하고 다른 데 넘기지 않아요.",
+    "Sign in or join": "로그인 또는 가입", "Enter your code": "번호를 적어 주세요", "Email": "이메일", "Code": "인증 번호", "Nickname": "닉네임", "Join": "가입하기", "Confirm": "확인",
+    "@you@example.com": "you@example.com", "@6 digits": "숫자 6자리", "@Up to 20 characters": "20자까지",
+    "Write your email and we send you a 6-digit code. No password to remember. With an account you can post in the lounge, collect stamps and credits, and open the ebook.": "이메일을 적으면 6자리 번호를 보내 드려요. 비밀번호는 없어요. 로그인하면 라운지에 한 줄 남기고, 도장이랑 크레딧을 모으고, 전자책을 열 수 있어요.",
+    "We sent a 6-digit code to this address. It works for 10 minutes.": "이 주소로 6자리 번호를 보냈어요. 10분 동안 쓸 수 있어요.", "Draft: no email is sent here. Your code is": "시안이라 메일은 안 가요. 번호는 이거예요:",
+    "Send me a code": "번호 받기", "Send a new code": "번호 다시 받기", "Use a different email": "다른 이메일로 하기",
+    "Your email is used to send the code. It is not saved, and it does not put you on the mailing list.": "이메일은 번호를 보내는 데만 써요. 주소는 저장하지 않고, 메일 알림에도 넣지 않아요.",
+    "First time here. This is the name people see in the lounge.": "처음 오셨네요. 라운지에서 다른 분들한테 보이는 이름이에요.",
+    "Sending your code.": "번호를 보내는 중이에요.", "Checking your code.": "번호를 확인하는 중이에요.", "The code is 6 digits.": "번호는 숫자 6자리예요.",
+    "That code doesn't match. Check the email and try again.": "번호가 달라요. 메일을 다시 확인해 주세요.", "That code has run out. Ask for a new one.": "번호 시간이 지났어요. 다시 받아 주세요.",
+    "Too many wrong tries. Ask for a new code.": "여러 번 틀렸어요. 번호를 다시 받아 주세요.", "A code was just sent. Wait a minute before asking for another.": "방금 번호를 보냈어요. 1분 뒤에 다시 받을 수 있어요.",
+    "Too many codes for this address today. Try again tomorrow.": "오늘은 이 주소로 번호를 너무 많이 보냈어요. 내일 다시 해 주세요.", "Too many people signed in today. Try again tomorrow.": "오늘 보낼 수 있는 메일을 다 썼어요. 내일 다시 해 주세요.",
+    "The code could not be sent. Check the address and try again.": "번호를 보내지 못했어요. 주소를 확인하고 다시 해 주세요.", "That nickname is taken. Pick another.": "이미 있는 닉네임이에요. 다른 이름으로 해 주세요.",
+    "your nickname, your credits and stamps, the chapters you opened, and the lines, replies and likes you post. Your email address is used to send your sign-in code and is not kept. Only a scrambled value made from it is, so the site knows you next time. It can’t be turned back into your address. There are no passwords.": "닉네임, 크레딧과 도장, 연 장, 그리고 남긴 글과 답글과 좋아요를 보관해요. 이메일 주소는 로그인 번호를 보내는 데만 쓰고 저장하지 않아요. 다음에 알아볼 수 있게 주소로 만든 값만 남기는데, 이 값으로 주소를 되돌릴 수는 없어요. 비밀번호는 없어요.",
+    "What is kept": "무엇을 보관하나요", "If you make an account:": "계정을 만들면:",
+    "If you ask for emails:": "메일 알림을 신청하면:", "your email address and the date you signed up.": "이메일 주소와 신청한 날짜를 보관해요.",
+    "On your own device:": "내 기기에는:", "a sign-in key so you stay signed in, and what you typed into the worksheets. Worksheet answers never leave your device.": "로그인을 유지하는 열쇠와 워크시트에 적은 내용이 남아요. 워크시트 답은 내 기기 밖으로 나가지 않아요.",
+    "Where it is kept": "어디에 두나요",
+    "In a private Google Sheet that only Lily can open. The page itself is served by GitHub, and the fonts by Google, so those two companies see the usual technical details of a visit, such as your IP address.": "릴리만 열 수 있는 비공개 구글 시트에 둬요. 페이지는 GitHub가, 글꼴은 Google이 내보내서, 두 회사는 IP 주소 같은 접속 기록을 보게 돼요.",
+    "What it is used for": "무엇에 쓰나요", "Your account details run your account. Nothing else.": "계정 정보는 로그인, 크레딧, 도장을 챙기는 데만 써요.",
+    "Lines, replies and likes in the lounge are public. Anyone can read them next to your nickname, so don’t post anything private.": "라운지의 글, 답글, 좋아요는 공개예요. 누구나 닉네임과 함께 볼 수 있으니 사적인 내용은 남기지 마세요.",
+    "Your email is used to tell you a new issue is out. It is not sold, shared, or used for anything else.": "이메일은 새 호가 나왔다고 알릴 때 써요. 팔거나, 넘기거나, 다른 데 쓰지 않아요.",
+    "What is not here": "여기 없는 것", "No ads, no tracking tools, no cookies.": "광고, 추적 도구, 쿠키가 없어요.",
+    "Taking it back": "지우고 싶을 때",
+    "To stop the emails, or to have your account, your lines or your email address deleted, email": "메일 알림을 끊거나 계정, 글, 이메일 주소를 지우고 싶으면",
+    "with your nickname or email address. It will be removed.": "로 닉네임이나 이메일 주소를 적어 보내 주세요. 지워 드릴게요.",
+    "Issue": "매거진", "Worksheet": "워크시트", "Meetup note": "모임 기록"
+  },
+  rules: [
+    [/^My desk, ([\d,]+) credits$/, "내 책상, $1크레딧"],
+    [/^(.+)’s desk$/, "$1의 책상"],
+    [/^For when you are just starting\. One ebook so far\. You have ([\d,]+) credits\.$/, "이제 시작할 때 보세요. 지금은 전자책이 한 권 있어요. 지금 $1크레딧 있어요."],
+    [/^You have ([\d,]+)\. Earn more by$/, "지금 $1크레딧 있어요. 더 모으려면"],
+    [/^You have ([\d,]+)\.$/, "지금 $1크레딧 있어요."],
+    [/^You need ([\d,]+) credits\. You have ([\d,]+)\.$/, "$1크레딧이 필요해요. 지금 $2크레딧 있어요."],
+    [/^Use ([\d,]+) credits$/, "$1크레딧 쓰기"],
+    [/^([\d,]+) credits$/, "$1크레딧"],
+    [/^Open and download the whole chapter for ([\d,]+) credits\.$/, "$1크레딧으로 이 장 전체를 열고 내려받아요."],
+    [/^(.+) stamps: (\d+)\. Days in a row: (\d+)\.$/, "$1 도장 $2개. 연속 $3일."],
+    [/^Today’s question, (.+)$/, "오늘의 질문, $1"],
+    [/^Today’s question: (.+)$/, (m, q) => "오늘의 질문: " + q],
+    [/^Issue (\d+), (.+)$/, "$1호, $2"],
+    [/^Worksheet, (.+)$/, "워크시트, $1"],
+    [/^Meetup note, Meetup 0?(\d+), (.+)$/, "모임 기록, $1회 모임, $2"],
+    [/^Meetup 0?(\d+), (.+)$/, "$1회 모임, $2"],
+    [/^Before your first AI video, chapter (\d+), (.+)$/, "첫 AI 영상을 만들기 전에, $1장, $2"],
+    [/^Next: chapter (\d+), (.+)$/, (m, n, t) => "다음: " + n + "장, " + t],
+    [/^(\d)\. (.+)$/, (m, n, t) => n + ". " + t],
+    [/^You have enough for “(.+)” now\. Open it\.$/, (m, t) => "이제 “" + t + "”을 열 수 있어요. 열기."],
+    [/^Like (\d+)$/, "좋아요 $1"], [/^Liked (\d+)$/, "좋아요 누름 $1"], [/^Reply (\d+)$/, "답글 $1"],
+    [/^@Reply to (.+)$/, "$1에게 답글"],
+    [/^Last updated (.+)\.$/, "$1에 고침."]
+  ]
+};
+Object.keys(KO_PREVIEW).forEach(id => { (KO.entries[id] = KO.entries[id] || {}).preview = KO_PREVIEW[id]; });
+/*KO-END*/
+/* ---- language ---- */
+let LANG = "en";
+try{ LANG = localStorage.getItem("the98-lang") || ((navigator.language||"").toLowerCase().startsWith("ko") ? "ko" : "en"); }catch(_){}
+const LOC = () => LANG === "ko" ? "ko-KR" : "en-CA";
+const BODYKO = {};
+const KOMAP = (() => { const m = Object.assign({}, KO.ui); ENTRIES.forEach(e => { const k = KO.entries[e.id]; if(!k) return; ["title","blurb","quote","meet"].forEach(f => { if(e[f] && k[f]) m[e[f]] = k[f]; }); }); QUESTIONS.forEach((q,i) => m[q] = KO.questions[i]); return m; })();
+const trOne = t => { if(t in KOMAP) return KOMAP[t]; for(const [re, to] of KO.rules){ const m = t.match(re); if(m) return typeof to === "function" ? to(...m.map((x,i)=> i && x in KOMAP ? KOMAP[x] : x)) : t.replace(re, to); } return null; };
+const ORIG = new WeakMap();
+/* Puts the Korean over whatever English is on the page. People's own lines and nicknames (translate="no") are left alone. */
+function koNode(n){
+  if(n.nodeType === 3){ const p = n.parentElement; if(!p || p.closest("script,style,[translate=no]")) return; const raw = n.nodeValue, t = raw.replace(/\s+/g," ").trim(); if(!t) return; const k = trOne(t); if(k != null && k !== t){ ORIG.set(n, raw); n.nodeValue = raw.replace(raw.trim(), k); } return; }
+  if(n.nodeType !== 1 || n.closest("[translate=no]")) return;
+  for(const a of ["placeholder","aria-label"]){ if(n.hasAttribute && n.hasAttribute(a)){ const k = trOne("@"+n.getAttribute(a)); if(k != null) n.setAttribute(a, k); } }
+  n.childNodes.forEach(koNode);
+}
+function applyLang(){ document.documentElement.lang = LANG; const f = document.querySelector("footer"); if(LANG === "ko") koNode(document.body); else if(f){ const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let x; while((x = w.nextNode())) if(ORIG.has(x)){ x.nodeValue = ORIG.get(x); ORIG.delete(x); } } }
+new MutationObserver(list => { if(LANG !== "ko") return; for(const m of list){ if(m.type === "characterData") koNode(m.target); else m.addedNodes.forEach(koNode); } }).observe(document.body, { childList:true, subtree:true, characterData:true });
+const API_URL = "https://script.google.com/macros/s/AKfycbwMX81RWvDhu7b-9978JgJo_GaW7fK00AmFp99hCWa2xC8bdC4AQ2YRiBGMR0UkPThS/exec";   /* Empty: draft, everything stays on this device. On the real site this is the address of the Google Sheet program. */
 const LIVE = !!API_URL;
 const KEY = "for98-v2";
 const localDay = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
@@ -458,19 +743,21 @@ async function api(action, data){
     }
     if(r.posts) S.lounge = r.posts;
     if(r.body) BODY[r.id] = r.body;
+    if(r.bodyKo) BODYKO[r.id] = r.bodyKo;
     save();
   } else if(r.error === "auth"){ S.user = null; S.token = ""; save(); }
   return r;
 }
-const num = n => n.toLocaleString("en-CA");
+const num = n => n.toLocaleString("en-US");
 
 const view = document.getElementById("view");
-const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("en-CA",{year:"numeric",month:"short",day:"numeric"});
+const fmt = d => new Date(d+"T12:00:00").toLocaleDateString(LOC(),{year:"numeric",month:"short",day:"numeric"});
 const of = k => ENTRIES.filter(e=>e.kind===k).sort((a,b)=> b.date.localeCompare(a.date) || b.no.localeCompare(a.no));
 const topbar = cur => { const l=(h,t)=>`<a href="#${h}"${cur===h?' aria-current="page"':""}>${t}</a>`; return `${LIVE?"":`<div class="draft">Draft. Only you can see this. Nothing here is public or connected.</div>`}
   <div class="wrap"><div class="top">
     <a class="wordmark" href="#home">The 98 <small>by Epispace</small></a>
     <nav aria-label="Pages">${l("lounge","Lounge")}${l("library","Ebooks")}${l("worksheets","Worksheets")}${l("issues","Issues")}${l("notes","Together")}${l("subscribe","Email")}</nav>
+      <button class="linkbtn langbtn" type="button" id="langBtn" translate="no" lang="${LANG==="ko"?"en":"ko"}">${LANG==="ko"?"English":"한국어"}</button>
       ${S.user ? `<a class="me" href="#desk" id="meChip"${cur==="desk"?' aria-current="page"':""}></a>` : `<a class="me" href="#signin">Sign in</a>`}
   </div></div>`; };
 const paintMe = () => { const c = document.getElementById("meChip"); if(c) c.textContent = "My desk, "+num(S.credits)+" credits"; };
@@ -481,7 +768,7 @@ const mine = () => S.user ? S.lounge.filter(p=>p.n===S.user.name) : [];
 const myDays = () => new Set(S.days||[]);
 const streak = () => { const s=myDays(); let n=0; const d=new Date(today+"T12:00:00"); if(!s.has(today)) d.setDate(d.getDate()-1); while(s.has(dstr(d))){ n++; d.setDate(d.getDate()-1); } return n; };
 const strip = () => { const s=myDays(); let h=""; for(let i=-6;i<=0;i++){ const d=new Date(today+"T12:00:00"); d.setDate(d.getDate()+i); const k=dstr(d), got=s.has(k);
-  h+=`<li class="${i===0?"now":""}${i>0?" later":""}${got?" got":""}"><span>${d.toLocaleDateString("en-CA",{weekday:"short"})}</span><b>${d.getDate()}</b><i>${got?"✓":i===0?"today":""}</i></li>`; } return `<ol class="strip" aria-label="Your stamps for the last seven days">${h}</ol>`; };
+  h+=`<li class="${i===0?"now":""}${i>0?" later":""}${got?" got":""}"><span>${d.toLocaleDateString(LOC(),{weekday:"short"})}</span><b>${d.getDate()}</b><i>${got?"✓":i===0?"today":""}</i></li>`; } return `<ol class="strip" aria-label="Your stamps for the last seven days">${h}</ol>`; };
 function card(e){ const own = S.owned.includes(e.id);
   return `<li><a href="#${e.id}"><span class="cover"><small>The 98</small><b>${e.title}</b><small>Ebook</small></span><span class="cb">${e.blurb}</span><span class="btn${own?" line":""}">${own?"Open":e.price+" credits"}</span></a></li>`; }
 function row(e){
@@ -493,7 +780,7 @@ const rows = (k, extra) => `<ul class="rows">${of(k).map(row).join("")}${extra||
 function fill(ul, items, empty){
   ul.textContent = "";
   if(!items.length){ const li=document.createElement("li"); li.className="none"; li.textContent=empty; ul.append(li); return; }
-  items.slice().reverse().forEach(p=>{ const li=document.createElement("li"); const t=document.createElement("span"); t.textContent=p.t; const s=document.createElement("small"); s.textContent=(p.n||"You")+", "+fmt(p.d); li.append(t,s); ul.append(li); });
+  items.slice().reverse().forEach(p=>{ const li=document.createElement("li"); li.setAttribute("translate","no"); const t=document.createElement("span"); t.textContent=p.t; const s=document.createElement("small"); s.textContent=(p.n||"You")+", "+fmt(p.d); li.append(t,s); ul.append(li); });
 }
 function feed(ul){
   const mk = (tag, text, cls) => { const x = document.createElement(tag); if(text!=null) x.textContent = text; if(cls) x.className = cls; return x; };
@@ -502,7 +789,7 @@ function feed(ul){
   const me = S.user && S.user.name;
   S.lounge.slice().reverse().forEach(p=>{
     const li = mk("li"), likes = p.likes || [], replies = p.replies || [], liked = !!me && likes.includes(me);
-    li.append(mk("span", p.t), mk("small", (p.n||"You")+", "+fmt(p.d)));
+    const own = mk("span", p.t), by = mk("small", (p.n||"You")+", "+fmt(p.d)); own.setAttribute("translate","no"); by.setAttribute("translate","no"); li.append(own, by);
     const acts = mk("div", null, "acts");
     const lb = mk("button", (liked?"Liked":"Like")+(likes.length?" "+likes.length:""), "linkbtn"); lb.type = "button"; lb.setAttribute("aria-pressed", liked);
     const rb = mk("button", "Reply"+(replies.length?" "+replies.length:""), "linkbtn"); rb.type = "button";
@@ -513,13 +800,13 @@ function feed(ul){
     rb.onclick = ()=>{ if(!S.user){ location.hash = "#signin"; return; } form.hidden = !form.hidden; if(!form.hidden) inp.focus(); };
     form.onsubmit = async ev=>{ ev.preventDefault(); const v = inp.value.trim(); if(!v) return; const r = await api("reply", { id:p.id, text:v }); if(!S.user){ location.hash = "#signin"; return; } if(r.ok) feed(ul); else inp.placeholder = r.message; };
     acts.append(lb, rb); li.append(acts);
-    if(replies.length){ const rl = mk("ul", null, "replies"); replies.forEach(r=>{ const x = mk("li"); x.append(mk("span", r.t), mk("small", r.n+", "+fmt(r.d))); rl.append(x); }); li.append(rl); }
+    if(replies.length){ const rl = mk("ul", null, "replies"); replies.forEach(r=>{ const x = mk("li"); x.setAttribute("translate","no"); x.append(mk("span", r.t), mk("small", r.n+", "+fmt(r.d))); rl.append(x); }); li.append(rl); }
     li.append(form); ul.append(li);
   });
 }
 const gate = what => `<div class="gate"><a class="btn" href="#signin">Sign in</a><span class="fine">Sign in to ${what}. You get 100 credits for it.</span></div>`;
 
-const subBox = t => `<div class="subbox"><h2>${t}</h2><p>No tool news. One thing you can use, one thing you can skip, and what it cost me.</p>
+const subBox = t => `<div class="subbox"><h2>${t}</h2><p>Each issue has one thing to try, one thing to skip, and what it really cost.</p>
   <form id="subForm" novalidate><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" aria-label="Email address"><button class="btn" type="submit">Sign me up</button></form>
   <p class="msg" id="subMsg" role="status" style="margin-top:10px"></p><p class="fine" style="margin-top:8px">Your email is only used to tell you a new issue is out. <a href="#privacy">How your details are used</a></p></div>`;
 function bindSub(){ const f = document.getElementById("subForm"); if(!f) return; f.addEventListener("submit", async ev=>{
@@ -539,8 +826,8 @@ function home(page){
   const n = k => of(k).length;
   const PAGES = {
     home: () => `<div class="wrap">
-        <p class="intro">AI video, sorted for people with a shop to run. Written by Lily in Vancouver.</p>
-        <p class="heard">Three things people keep telling me at my AI video meetup.</p>
+        <p class="intro">AI video, picked and sorted. Written by Lily in Vancouver.</p>
+        <p class="heard">Three things people say most when they start making AI video.</p>
         <ul class="paths">
           ${path("library","“I don’t know where to start. Which tool? I don’t even know the words.”","Just starting? The ebook covers what to do first, which tool to open, and what it costs.","Open the ebook")}
           ${path("worksheets","“It never comes out the way I want. So I start, stop, start, stop.”","Making one and it isn’t working? Fill in a worksheet before you generate again.","Open the worksheets")}
@@ -568,12 +855,12 @@ function home(page){
     notes: () => `<div class="wrap page">${head("Do it together","For when you can’t keep going alone. I host a small AI video meetup in Vancouver. We fill in one sheet of paper and decide on one shot to make first.","“Am I even doing this right? I make these alone and there’s nobody to ask.”")}
       <ul class="rows">
         <li><a href="#lounge"><span class="rt"><b>Every day, in the lounge</b><span>One question a day. Answer in one line, read what others wrote, collect a stamp.</span></span><span class="rm">Open</span></a></li>
-        <li><span class="still"><span class="rt"><b>On Zoom</b><span>The first Zoom meetup is coming. The date will be posted here and in the lounge.</span></span><span class="rm">Date not set</span></span></li>
+        <li><span class="still"><span class="rt"><b>On Zoom</b><span>The first Zoom meetup will be on a Sunday. The date and time will be posted here and in the lounge.</span></span><span class="rm">Date not set</span></span></li>
       </ul>
       <h2 class="sub">Notes from past meetups</h2>
       ${rows("note")}</div>`,
     lounge: () => `<div class="wrap page">${head("Lounge","Answer today’s question in one line. Every day you post gets a stamp.")}
-      <div class="notice"><h2>From Lily</h2><ul><li>Issue 2 is being written.</li><li>The first Zoom meetup is coming. The date is not set yet.</li></ul></div>
+      <div class="notice"><h2>From Lily</h2><ul><li>Issue 2 is being written.</li><li>The first Zoom meetup will be on a Sunday. The date and time are not set yet.</li></ul></div>
       <div class="board">
         <div id="stampBox"></div>
         <p class="statline" id="statLine"></p>
@@ -596,7 +883,7 @@ function home(page){
       <ul class="posts" id="myList"></ul>
       ${LIVE?"":`<p class="fine" style="margin-top:28px">In this draft, your sign-in, credits and lines are saved on this device only. Nobody else sees them yet.</p>`}
       <p style="margin-top:10px"><button class="linkbtn" type="button" id="signout">Sign out</button></p></div>`,
-    subscribe: () => `<div class="wrap page">${head("Get an email when a new issue is out","No tool news. One thing you can use, one thing you can skip, and what it cost me.")}
+    subscribe: () => `<div class="wrap page">${head("Get an email when a new issue is out","Each issue has one thing to try, one thing to skip, and what it really cost.")}
       <form id="subForm" novalidate>
         <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@yourshop.com" aria-label="Email address">
         <button class="btn" type="submit">Sign me up</button>
@@ -607,7 +894,7 @@ function home(page){
       <article class="plain">
         <h2>What is kept</h2>
         <ul>
-          <li><b>If you make an account:</b> your nickname, your credits and stamps, the chapters you opened, and the lines, replies and likes you post. Your password is not kept. Only a scrambled value made from it is, and it can’t be turned back into your password.</li>
+          <li><b>If you make an account:</b> your nickname, your credits and stamps, the chapters you opened, and the lines, replies and likes you post. Your email address is used to send your sign-in code and is not kept. Only a scrambled value made from it is, so the site knows you next time. It can’t be turned back into your address. There are no passwords.</li>
           <li><b>If you ask for emails:</b> your email address and the date you signed up.</li>
           <li><b>On your own device:</b> a sign-in key so you stay signed in, and what you typed into the worksheets. Worksheet answers never leave your device.</li>
         </ul>
@@ -638,7 +925,7 @@ function home(page){
     }
     if($("stampBox")) $("stampBox").innerHTML = strip();
     if($("statLine")){ const m = today.slice(0,7), c = [...myDays()].filter(d=>d.startsWith(m)).length, k = streak();
-      $("statLine").textContent = S.user ? new Date(today+"T12:00:00").toLocaleDateString("en-CA",{month:"long"})+" stamps: "+c+". Days in a row: "+k+"." : "Sign in to collect stamps."; }
+      $("statLine").textContent = S.user ? new Date(today+"T12:00:00").toLocaleDateString(LOC(),{month:"long"})+" stamps: "+c+". Days in a row: "+k+"." : "Sign in to collect stamps."; }
     if($("lngList")) feed($("lngList"));
     if($("myList")) fill($("myList"), mine(), "No lines yet.");
   };
@@ -660,34 +947,52 @@ function home(page){
   window.scrollTo(0,0);
 }
 
-let siMode = "in";
+let si = { step:"email", email:"", shown:"", needName:false };
 function signin(){
-  const $ = id => document.getElementById(id), isNew = siMode==="new";
+  const $ = id => document.getElementById(id), codeStep = si.step==="code";
   view.innerHTML = `${topbar()}<div class="wrap"><form class="signin" id="siForm" novalidate>
-      <h1>${isNew ? "Create an account" : "Sign in"}</h1>
-      <p style="margin-top:10px">${isNew ? "Pick a nickname and a password. No email needed. With an account you can post in the lounge, collect stamps and credits, and open the ebook." : "Use the nickname and password you signed up with."}</p>
-      <label for="si-name">Nickname</label><input id="si-name" type="text" autocomplete="username" maxlength="20" placeholder="${isNew ? "Up to 20 characters" : ""}">
-      <label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="${isNew ? "new-password" : "current-password"}" maxlength="100" placeholder="${isNew ? "At least 8 characters" : ""}">
-      ${isNew ? `<label for="si-pass2">Password again</label><input id="si-pass2" type="password" autocomplete="new-password" maxlength="100">` : ""}
-      <button class="btn" type="submit">${isNew ? "Create account" : "Sign in"}</button>
+      <h1>${codeStep ? "Enter your code" : "Sign in or join"}</h1>
+      ${codeStep ? `<p style="margin-top:10px">We sent a 6-digit code to this address. It works for 10 minutes.</p><p style="margin-top:6px"><b translate="no">${esc(si.email)}</b></p>
+        ${si.shown ? `<p class="fine" id="siShown" style="margin-top:8px">Draft: no email is sent here. Your code is <b translate="no">${si.shown}</b></p>` : ""}
+        <label for="si-code">Code</label><input id="si-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits">
+        ${si.needName ? `<label for="si-name">Nickname</label><input id="si-name" type="text" autocomplete="nickname" maxlength="20" placeholder="Up to 20 characters"><p class="fine" style="margin-top:6px">First time here. This is the name people see in the lounge.</p>` : ""}
+        <button class="btn" type="submit">${si.needName ? "Join" : "Confirm"}</button>`
+      : `<p style="margin-top:10px">Write your email and we send you a 6-digit code. No password to remember. With an account you can post in the lounge, collect stamps and credits, and open the ebook.</p>
+        <label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" value="${esc(si.email)}">
+        <button class="btn" type="submit">Send me a code</button>`}
       <p class="msg" id="siMsg" role="status" style="margin-top:10px"></p>
-      <p style="margin-top:8px"><button class="linkbtn" type="button" id="siSwitch">${isNew ? "I already have an account" : "New here? Create an account"}</button></p>
-      ${isNew ? `<p class="fine" style="margin-top:14px"><a href="#privacy">How your details are used</a></p>` : ""}
-      ${isNew ? `<p class="fine" style="margin-top:6px">There is no email on file, so a forgotten password can’t be reset.${LIVE?"":" Draft: accounts are saved on this device only."}</p>` : ""}
+      ${codeStep ? `<p style="margin-top:8px"><button class="linkbtn" type="button" id="siAgain">Send a new code</button></p><p><button class="linkbtn" type="button" id="siBack">Use a different email</button></p>`
+      : `<p class="fine" style="margin-top:14px">Your email is used to send the code. It is not saved, and it does not put you on the mailing list. <a href="#privacy">How your details are used</a></p>`}
     </form></div>`;
-  $("siSwitch").onclick = ()=>{ siMode = isNew ? "in" : "new"; signin(); };
+  const m = $("siMsg");
+  const send = async email => {
+    m.textContent = "Sending your code.";
+    const r = await api("code", { email, lang:LANG });
+    if(!r.ok){ m.textContent = r.message; return; }
+    si = { step:"code", email, shown:r.shown || "", needName:false }; signin();
+  };
+  if(codeStep){
+    $("siAgain").onclick = ()=> send(si.email);
+    $("siBack").onclick = ()=>{ si = { step:"email", email:si.email, shown:"", needName:false }; signin(); };
+    $("si-code").focus();
+  }
   $("siForm").addEventListener("submit", async ev=>{
     ev.preventDefault();
-    const m = $("siMsg"), name = $("si-name").value.trim(), pw = $("si-pass").value;
-    if(isNew){
-      if(!name){ m.textContent = "Pick a nickname first."; return; }
-      if(pw.length < 8){ m.textContent = "Use at least 8 characters for the password."; return; }
-      if(pw !== $("si-pass2").value){ m.textContent = "The two passwords don’t match."; return; }
+    if(!codeStep){
+      const email = $("si-email").value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent = "That doesn’t look like an email address. Check it and try again."; return; }
+      return send(email);
     }
-    m.textContent = isNew ? "Creating your account." : "Signing in.";
-    const r = await api(isNew ? "signup" : "signin", { name, password:pw });
-    if(!r.ok){ m.textContent = r.message; return; }
-    siMode = "in"; location.hash = backTo;
+    const code = $("si-code").value.replace(/\D/g,""), name = si.needName ? $("si-name").value.trim() : "";
+    if(code.length !== 6){ m.textContent = "The code is 6 digits."; return; }
+    if(si.needName && !name){ m.textContent = "Pick a nickname first."; return; }
+    m.textContent = "Checking your code.";
+    const r = await api("verify", { email:si.email, code, name });
+    if(!r.ok){
+      if(r.error === "needname"){ si.needName = true; signin(); document.getElementById("si-code").value = code; document.getElementById("si-name").focus(); return; }
+      m.textContent = r.message; return;
+    }
+    si = { step:"email", email:"", shown:"", needName:false }; location.hash = backTo;
   });
   window.scrollTo(0,0);
 }
@@ -696,7 +1001,9 @@ function entry(e){
   const k = KIND[e.kind];
   const owned = S.owned.includes(e.id);
   if(e.price && !owned) want = e;
-  const full = e.price && owned ? (BODY[e.id] || (LIVE ? "" : e.body)) : "";
+  const ko = LANG === "ko" && KO.entries[e.id] || {};
+  const koCh = LANG === "ko" ? (BODYKO[e.id] || (typeof KO_CH !== "undefined" && KO_CH[e.id]) || "") : "";
+  const full = e.price && owned ? (BODY[e.id] || (LIVE ? "" : e.body)) && (koCh || BODY[e.id] || e.body) : "";
   if(e.price && owned && !full) api("chapter", { id:e.id }).then(r=>{ if(location.hash.slice(1)===e.id && (r.ok || !S.user)) entry(e); });
   view.innerHTML = `${topbar(k.hash)}<div class="readtop"><div class="wrap"><div class="inner">
       <a class="back" href="#${k.hash}">Back to ${e.kind==="guide"?"the ebook":e.kind==="note"?"Do it together":k.label.toLowerCase()+"s"}</a>
@@ -705,10 +1012,10 @@ function entry(e){
       <p class="sub">${e.blurb}</p>
     </div></div></div>
   <div class="wrap"><article>${
-    !e.price ? e.body
+    !e.price ? (ko.body || e.body)
     : owned
       ? `<div class="paybox"><div><strong>This chapter is yours.</strong><span>Keep a copy as a text file.</span></div><button class="btn" type="button" id="dl">Download</button><p class="msg" id="dlMsg" role="status"></p></div><div id="guideBody">${full || `<p class="fine">Opening the chapter.</p>`}</div>`
-      : `<div class="locked">${e.preview || e.body}</div>
+      : `<div class="locked">${ko.preview || koCh || e.preview || e.body}</div>
          <div class="paybox"><div><strong>Open and download the whole chapter for ${e.price} credits.</strong><span>${!S.user ? "Sign in to collect credits." : "You have "+num(S.credits)+"."+(S.credits>=e.price?"":` Earn more by <a href="#lounge">posting today’s line in the lounge</a>.`)}</span></div>
          ${S.user ? `<button class="btn" type="button" id="unlock" ${S.credits>=e.price?"":"disabled"}>Use ${e.price} credits</button>` : `<a class="btn" href="#signin">Sign in</a>`}
          ${S.user && S.credits<e.price && S.loungeDay!==today ? `<form id="quick" novalidate><label for="quickIn">Today’s question: ${question}</label><div><input id="quickIn" type="text" autocomplete="off" maxlength="160" placeholder="One line is enough"><button class="btn line" type="submit">Post for 100 credits</button></div><p class="msg" id="quickMsg" role="status"></p></form>` : ""}</div>`
@@ -745,7 +1052,7 @@ function entry(e){
       el.addEventListener(box?"change":"input", ()=>{ S.form[key] = box ? el.checked : el.value; save(); }); }); }
   const filled = () => [...view.querySelectorAll("article input[type=text]")].some(i=>i.value.trim());
   const g = i => ($(i).value||"").trim() || "____";
-  if($("copyBlanks")) $("copyBlanks").onclick = ()=> !filled() ? ($("copyMsg").textContent = "Fill in at least one blank first.") : copy(`The person I want to reach is ${g("b1")}.\nThey often ask me ${g("b2")}.\nAfter watching, I want them to ${g("b3")}.`, $("copyMsg"));
+  if($("copyBlanks")) $("copyBlanks").onclick = ()=> !filled() ? ($("copyMsg").textContent = "Fill in at least one blank first.") : copy(LANG === "ko" ? `내가 부르고 싶은 사람은 ${g("b1")} 입니다.\n그 사람은 나에게 ${g("b2")} 라고 자주 묻습니다.\n내 영상을 본 그 사람이 ${g("b3")} 하면 좋겠습니다.` : `The person I want to reach is ${g("b1")}.\nThey often ask me ${g("b2")}.\nAfter watching, I want them to ${g("b3")}.`, $("copyMsg"));
   if($("copySheet")) $("copySheet").onclick = ()=>{
     if(!filled()){ $("sheetMsg").textContent = "Fill in at least one box first."; return; }
     const why = [["w-r1","the scene doesn't exist in real life"],["w-r2","it already happened, or I can't go there"],["w-r3","a face or a place is hard to film"],["w-r4","I can film it on my phone"]].filter(([i])=>$(i).checked).map(x=>x[1]).join("; ") || "____";
@@ -763,6 +1070,8 @@ function route(){
   if(e) return entry(e);
   home(["issues","worksheets","library","notes","lounge","desk","subscribe","privacy"].includes(h) ? h : h==="today" ? "lounge" : "home");
 }
+document.addEventListener("click", ev => { if(ev.target && ev.target.id === "langBtn"){ LANG = LANG === "ko" ? "en" : "ko"; try{ localStorage.setItem("the98-lang", LANG); }catch(_){} applyLang(); route(); } });
+applyLang();
 addEventListener("hashchange", route);
 route();
 /* Ask who is signed in and for the latest lines, then draw again. A person already typing is not interrupted. */
