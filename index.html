@@ -707,7 +707,7 @@ function koNode(n){
 }
 function applyLang(){ document.documentElement.lang = LANG; const f = document.querySelector("footer"); if(LANG === "ko") koNode(document.body); else if(f){ const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let x; while((x = w.nextNode())) if(ORIG.has(x)){ x.nodeValue = ORIG.get(x); ORIG.delete(x); } } }
 new MutationObserver(list => { if(LANG !== "ko") return; for(const m of list){ if(m.type === "characterData") koNode(m.target); else m.addedNodes.forEach(koNode); } }).observe(document.body, { childList:true, subtree:true, characterData:true });
-const API_URL = "https://script.google.com/macros/s/AKfycbwMX81RWvDhu7b-9978JgJo_GaW7fK00AmFp99hCWa2xC8bdC4AQ2YRiBGMR0UkPThS/exec";   /* Empty: draft, everything stays on this device. On the real site this is the address of the Google Sheet program. */
+const API_URL = "https://script.google.com/macros/s/AKfycbwDZntVggDLnOnXrwVA7m05fq-v1MrJoO0UhaqAJDpPrSPDf0YZA0zBhlo_F0HZ66zP/exec";   /* Empty: draft, everything stays on this device. On the real site this is the address of the Google Sheet program. */
 const LIVE = !!API_URL;
 const KEY = "for98-v2";
 const localDay = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
