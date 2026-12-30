@@ -610,7 +610,7 @@ const KO = {
     "Sign in to collect credits.": "로그인하면 크레딧을 모을 수 있어요.",
     "@One line is enough": "한 줄이면 돼요", "@Your line": "내 한 줄", "Post": "남기기", "Post for 100 credits": "남기고 100크레딧 받기",
     "Recent lines": "최근 글", "No lines yet.": "아직 글이 없어요.", "Like": "좋아요", "Liked": "좋아요 누름", "Reply": "답글", "@Write a reply": "답글 쓰기",
-    "Write a line first.": "먼저 한 줄 적어 주세요.", "Write a reply first.": "먼저 답글을 적어 주세요.", "Posting.": "남기는 중이에요.",
+    "Write a line first.": "먼저 한 줄 적어 주세요.", "Write a reply first.": "먼저 답글을 적어 주세요.", "Posting.": "남기는 중이에요.", "Posted.": "남겼어요.",
     "Posted and stamped. +100 credits.": "남겼어요. 도장도 찍혔어요. +100크레딧.",
     "Posted and stamped. You already got today’s credits for this.": "남겼어요. 도장도 찍혔어요. 오늘 크레딧은 이미 받았어요.",
     "Your credits, stamps, opened ebooks and lines are kept here.": "크레딧, 도장, 연 전자책, 남긴 글이 여기 모여요.",
@@ -725,15 +725,17 @@ let visitNote = "";
 const localApi = () => ({ ok:false, error:"setup", message:"The site is not connected yet." });
 /*LOCAL-END*/
 /* Every change goes through here. On the real site it is sent to the Google Sheet program; in the draft the same rules run on this device. */
-async function api(action, data){
+/* quiet: the page has already shown the change, so nothing is greyed out while it is saved. */
+let saving = 0;
+async function api(action, data, quiet){
   const req = Object.assign({ action, token:S.token }, data);
   let r;
-  document.body.classList.add("busy");
+  if(quiet) saving++; else document.body.classList.add("busy");
   try{
     if(LIVE){ const res = await fetch(API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(req) }); r = await res.json(); }
     else r = localApi(req);
   }catch(_){ r = { ok:false, error:"network", message:"Couldn’t reach the site. Check your connection and try again." }; }
-  document.body.classList.remove("busy");
+  if(quiet) saving--; else document.body.classList.remove("busy");
   if(r.ok){
     if(r.today) setDay(r.today);
     if(r.token) S.token = r.token;
@@ -741,7 +743,7 @@ async function api(action, data){
       if(r.user){ S.user = { name:r.user.name }; ["credits","visit","loungeDay","owned","days"].forEach(k=> S[k] = r.user[k]); if(r.note) visitNote = r.note; }
       else { S.user = null; S.token = ""; Object.assign(S, { credits:0, visit:"", loungeDay:"", owned:[], days:[] }); }
     }
-    if(r.posts) S.lounge = r.posts;
+    if(r.posts && !(quiet && saving > 0)) S.lounge = r.posts;   /* while more quiet saves are on their way, keep what the screen shows */
     if(r.body) BODY[r.id] = r.body;
     if(r.bodyKo) BODYKO[r.id] = r.bodyKo;
     save();
@@ -796,10 +798,18 @@ function feed(ul){
     const form = mk("form", null, "replyform"); form.hidden = true;
     const inp = mk("input"); inp.type = "text"; inp.maxLength = 160; inp.placeholder = "Write a reply"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Reply to "+(p.n||"this line"));
     const sb = mk("button", "Reply", "btn line"); sb.type = "submit"; form.append(inp, sb);
-    lb.onclick = async ()=>{ if(!S.user){ location.hash = "#signin"; return; } await api("like", { id:p.id }); if(!S.user){ location.hash = "#signin"; return; } feed(ul); };
+    lb.onclick = async ()=>{ if(!S.user){ location.hash = "#signin"; return; }
+      /* Show it at once, save it behind. If saving fails, put it back. */
+      const before = likes.slice(); p.likes = liked ? likes.filter(n=>n!==me) : likes.concat(me); feed(ul);
+      const r = await api("like", { id:p.id }, true); if(!S.user){ location.hash = "#signin"; return; }
+      if(!r.ok){ p.likes = before; } if(ul.isConnected && !saving && (!r.ok || !ul.querySelector("form.replyform:not([hidden])"))) feed(ul);   /* never close a reply box someone is typing in */ };
     rb.onclick = ()=>{ if(!S.user){ location.hash = "#signin"; return; } form.hidden = !form.hidden; if(!form.hidden) inp.focus(); };
-    form.onsubmit = async ev=>{ ev.preventDefault(); const v = inp.value.trim(); if(!v) return; const r = await api("reply", { id:p.id, text:v }); if(!S.user){ location.hash = "#signin"; return; } if(r.ok) feed(ul); else inp.placeholder = r.message; };
-    acts.append(lb, rb); li.append(acts);
+    form.onsubmit = async ev=>{ ev.preventDefault(); const v = inp.value.trim(); if(!v) return;
+      const mineR = { t:v, n:me, d:today }; p.replies = replies.concat(mineR); feed(ul);
+      const r = await api("reply", { id:p.id, text:v }, true); if(!S.user){ location.hash = "#signin"; return; }
+      if(!r.ok){ p.replies = (p.replies||[]).filter(x=>x!==mineR); if($("lngMsg")) $("lngMsg").textContent = r.message; }
+      if(ul.isConnected && !saving && (!r.ok || !ul.querySelector("form.replyform:not([hidden])"))) feed(ul);   /* never close a reply box someone is typing in */ };
+    acts.append(lb, rb); if(!p.saving) li.append(acts);
     if(replies.length){ const rl = mk("ul", null, "replies"); replies.forEach(r=>{ const x = mk("li"); x.setAttribute("translate","no"); x.append(mk("span", r.t), mk("small", r.n+", "+fmt(r.d))); rl.append(x); }); li.append(rl); }
     li.append(form); ul.append(li);
   });
@@ -934,12 +944,18 @@ function home(page){
     ev.preventDefault();
     const t = $("lng").value.trim(), m = $("lngMsg");
     if(!t){ m.textContent = "Write a line first."; return; }
-    m.textContent = "Posting.";
-    const r = await api("post", { text:t });
+    /* Show the line at once and save it behind. Stamps and credits follow when the save comes back. */
     if(!S.user){ location.hash = "#signin"; return; }
-    if(!r.ok){ m.textContent = r.message; return; }
+    const temp = { id:"saving-"+Date.now(), t, n:S.user.name, d:today, likes:[], replies:[], saving:true };
+    const newDay = !(S.days||[]).includes(today); if(newDay) S.days = (S.days||[]).concat(today);   /* today's stamp shows at once too */
+    S.lounge.push(temp); $("lng").value = ""; m.textContent = "Posted."; paint();
+    const r = await api("post", { text:t }, true);
+    if(!S.user){ location.hash = "#signin"; return; }
+    if(!r.ok){ S.lounge = S.lounge.filter(x=>x!==temp); if(newDay) S.days = S.days.filter(d=>d!==today); if($("lng") && !$("lng").value) $("lng").value = t; if($("lngMsg")) $("lngMsg").textContent = r.message; if($("lngList")) paint(); return; }
+    if(S.lounge.some(x=>x!==temp && x.t===t && x.n===temp.n)) S.lounge = S.lounge.filter(x=>x!==temp);   /* the saved line has arrived */
+    if(!$("lngList")) return;
     m.textContent = r.earned ? "Posted and stamped. +100 credits." : "Posted and stamped. You already got today’s credits for this.";
-    $("lng").value = ""; paint();
+    paint();
     if(want && !S.owned.includes(want.id) && S.credits >= want.price){ const a = document.createElement("a"); a.href = "#"+want.id; a.textContent = "You have enough for “"+want.title+"” now. Open it."; m.append(" ", a); }
   });
   if($("signout")) $("signout").onclick = async ()=>{ await api("signout"); S.user = null; S.token = ""; save(); visitNote = ""; route(); };
